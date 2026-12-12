@@ -4,8 +4,7 @@
 // belly hatch on the big bombers), the crew chief or first officer runs the
 // start, ATC gives the clearance, start-up and taxi instructions, a marshaller
 // waves the jet out, it taxis to the holding point, lines up and is cleared
-// for take-off. Runway starts hand over on the runway; air starts fly the
-// take-off as a cinematic and cut to the mission's start point.
+// for take-off, and the player takes the controls for the take-off roll.
 // The script is a generator: each `yield` waits one frame.
 import * as THREE from 'three';
 import { Person, makeLadder, makeAirstair, makeCone, disposeGroup } from '../world/People.js';
@@ -392,8 +391,7 @@ export class Prologue {
       </div>
       <div class="story-stages">${STAGES.map((s, i) => `<span data-i="${i}">${s}</span>`).join('<i>›</i>')}</div>
       <div class="story-sub"><b></b><span></span></div>
-      <button class="story-skip" type="button">Skip ▸ <small>Enter</small></button>
-      <div class="story-transit"><div></div><small></small></div>`;
+      <button class="story-skip" type="button">Skip ▸ <small>Enter</small></button>`;
     document.getElementById('app').appendChild(el);
     el.querySelector('.story-skip').addEventListener('click', (e) => {
       e.preventDefault();
@@ -406,7 +404,6 @@ export class Prologue {
     this.elSubWho = this.elSub.querySelector('b');
     this.elSubText = this.elSub.querySelector('span');
     this.elStages = [...el.querySelectorAll('.story-stages span')];
-    this.elTransit = el.querySelector('.story-transit');
     requestAnimationFrame(() => el.classList.add('on'));
   }
 
@@ -788,76 +785,14 @@ export class Prologue {
     this.shot = () => ({ pos: ahead, look: ac().clone().add(_v.set(0, this.gh * 0.4, 0)), lag: 3, fov: 30 });
     this._cut();
     yield* this.radio('cleared', 2);
-    if (this.runwayStart) {
-      // the player takes it from here
-      this.shot = () => {
-        const p = ac();
-        const fwd = _w.set(0, 0, -1).applyQuaternion(this.player.quaternion);
-        return { pos: p.clone().addScaledVector(fwd, -(len * 1.2 + 10)).add(_v.set(0, len * 0.25 + 3, 0)), look: p.clone().addScaledVector(fwd, 30), lag: 1.4, fov: 60 };
-      };
-      yield* this.wait(1.2);
-      return;
-    }
-    // 9. air start: the take-off as a cinematic, then on to the mission
-    yield* this._takeoff();
-  }
-
-  *_takeoff() {
-    const len = this.len, R = this.R;
-    const fl = this.spec.flight;
-    const tw = (fl.thrustAB * 1000) / (fl.mass * 9.81);
-    const vr = this.airliner ? 78 : fl.mass > 60000 ? 85 : 72;
-    // a compressed but believable roll: 9-26 s to rotation speed
-    const accel = THREE.MathUtils.clamp(vr / (6 + 2.4 / Math.max(0.15, tw) * 3), 3, 9);
-    this.thr = fl.noAB ? 1 : 0.95;
-    this.game.atc?.story('rolling');
-    const roll = this.W(-24 - R * 0.5, 2.2, this.lineupZ - 95 - len);
-    this.shot = () => ({ pos: roll, look: this.player.position, lag: 3, lookLag: 6, fov: 34 });
-    this._cut();
-    const runwayDir = { dx: 0, dz: -1 };
-    let z = this.lineupZ, y = 0, pitch = 0, vs = 0, t = 0;
-    let gearT = -1;
-    while (true) {
-      const dt = yield;
-      t += dt;
-      this.speed += accel * dt * (this.speed < vr * 1.4 ? 1 : 0.3);
-      z -= this.speed * dt;
-      if (this.speed > vr) pitch = Math.min(pitch + dt * 3.2, this.airliner ? 12 : 14);
-      if (pitch > 6) {
-        vs += dt * (this.airliner ? 3.5 : 6);
-        vs = Math.min(vs, this.airliner ? 14 : 30);
-      }
-      y += vs * dt;
-      if (y > 12 && gearT < 0) gearT = t;
-      if (gearT > 0 && t - gearT > 1.2) this.gear = false;
-      this._setPose({ x: 0, z, ...runwayDir }, pitch, y);
-      if (t > 3 && this.shot && this.shot.name !== 'chase2' && this.speed > vr * 0.7) {
-        const chase2 = () => {
-          const p = this.player.position;
-          const fwd = _w.set(0, 0, -1).applyQuaternion(this.player.quaternion);
-          return { pos: p.clone().addScaledVector(fwd, -(len * 1.6 + 16)).add(_v.set(R * 0.4, len * 0.2 + 3, 0)), look: p.clone().addScaledVector(fwd, 60), lag: 1.2, fov: 55 };
-        };
-        Object.defineProperty(chase2, 'name', { value: 'chase2' });
-        this.shot = chase2;
-        this._cut();
-      }
-      if (y > 120 || t > 60) break;
-    }
-    this.game.atc?.story('departure');
-    // free flight: keep flying from the climb-out
-    if (this.free) {
-      this.climbOut = { y, pitch, z };
-      return;
-    }
-    // missions: a short transit to the operations area
-    yield* this.fadeOut(0.9);
-    const tr = this.elTransit;
-    tr.querySelector('div').textContent = this.mission.def.name ? this.mission.def.name.toUpperCase() : 'OPERATIONS AREA';
-    tr.querySelector('small').textContent = 'Transit to the operations area…';
-    tr.classList.add('on');
-    yield* this.wait(2.2);
-    tr.classList.remove('on');
-    this.transit = true;
+    // lined up and cleared: the take-off is the player's. The camera settles
+    // behind the jet on the centre line while the engines stabilise.
+    this.shot = () => {
+      const p = ac();
+      const fwd = _w.set(0, 0, -1).applyQuaternion(this.player.quaternion);
+      return { pos: p.clone().addScaledVector(fwd, -(len * 1.2 + 10)).add(_v.set(0, len * 0.25 + 3, 0)), look: p.clone().addScaledVector(fwd, 30), lag: 1.4, fov: 60 };
+    };
+    yield* this.wait(1.4);
   }
 
   // ---------------------------------------------------------------- end
@@ -872,31 +807,19 @@ export class Prologue {
     })(this);
   }
 
+  // Control goes to the player lined up on the runway, engines running and
+  // cleared for take-off, whether the story ran to the end or was skipped.
+  // Missions that start in the air get a departure phase in Game: take off,
+  // climb out, then transit to the operations area.
   _handover() {
     const game = this.game, p = this.player;
     this.done = true;
-    if (this.skipped || this.transit || !this.climbOut) {
-      // back to the mission's own start
-      const st = this.start;
-      p.controls.throttle = st.throttle;
-      p.fm.throttle = st.throttle;
-      if (st.runway) {
-        p.placeOnRunway(st.pos, st.heading);
-      } else {
-        p.controls.gear = false;
-        p.fm.gearDown = false;
-        p.model.gearDeploy = 0;
-        p.place(st.pos, st.heading, st.speed);
-      }
-    } else {
-      // free flight: carry on from the climb-out with full power
-      const pos = p.position.clone();
-      p.controls.gear = false;
-      p.fm.gearDown = false;
-      p.controls.throttle = 0.92;
-      p.place(pos, this.heading, Math.max(this.speed, 95), this.climbOut.pitch * 0.7);
-      p.fm.throttle = 0.92;
-    }
+    this.path.at(this.path.length, this.pose);
+    const pos = this.W(this.pose.x, 0, this.pose.z);
+    pos.y = this.ab.elevation;
+    p.placeOnRunway(pos, this.ab.heading);
+    p.controls.throttle = 0;
+    p.fm.throttle = 0.06;
     this.canopy = 0;
     this.model.setCanopyOpen(0);
     if (this.model.pilot) this.model.pilot.visible = true;

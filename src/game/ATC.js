@@ -787,6 +787,15 @@ export class ATC {
     }
   }
 
+  // after the departure transit: a fresh sortie in the operations area with
+  // the usual check-in (AWACS picture, approach or the course)
+  missionStart() {
+    if (this.disposed) return;
+    this._newSortie(this.battle.player);
+    if (this.s) { this.s.cleared = true; this.s.lineUp = true; this.s.departedHere = true; this.s.handoff = true; }
+    this._after(1.2, () => this._opening());
+  }
+
   // the story already ran the clearances: carry on from the line-up
   afterStory(runway) {
     if (!this.s) return;

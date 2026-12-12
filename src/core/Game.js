@@ -288,6 +288,10 @@ export class Game {
     this._setLoading(true, 'Building atmosphere…', 0.35);
     await nextFrame();
     world.build();
+    if (world.ready) {
+      this._setLoading(true, 'Loading city…', 0.55);
+      await world.ready;
+    }
     this.world = world;
     this._applyBrightness();
     this.camera.far = this.quality.viewDistance * 1.6;

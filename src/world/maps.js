@@ -2,6 +2,8 @@
 // plus look-and-feel parameters (sky, fog, water, terrain palette, clouds, trees).
 import { Simplex2, smoothstep, lerp, clamp } from './noise.js';
 import { CityLayout } from './cityLayout.js';
+import { ModelCityLayout } from './modelCityLayout.js';
+import { auroraHeight, AIRPORT, CITY_Y } from './cities/auroraBayGeo.js';
 
 // ---------------------------------------------------------------------------
 // Height functions
@@ -383,33 +385,37 @@ export const MAPS = {
     trees: { kind: 'broadleaf', density: 0.9, maxAlt: 900 },
     groundAmbient: '#4a5638',
   },
+  // Aurora Bay: a hand-built waterfront metropolis modelled in Blender
+  // (blender/aurora_bay_city.py) - a bay skyline led by the 600 m Aurora
+  // Spire, a river crossed by a cable-stayed bridge, a central park with an
+  // observation tower, a stadium, a container port and a lighthouse island.
+  // (it took over the 'metro' slot, so campaign city missions and saves keep working)
   metro: {
     id: 'metro',
     runway: { condition: 'dry', mu: 0.62 },
-    name: 'Metro Bay',
-    subtitle: 'Skyscrapers, a river estuary and the harbour',
-    seed: 5150,
-    heightFn: metroHeight,
-    airbaseNear: [10500, 1800],
-    lighting: { elevation: 26, azimuth: 230, turbidity: 3.4, rayleigh: 1.3, mie: 0.005, mieG: 0.82, exposure: 0.42 },
-    fog: { density: 1 / 36000, falloff: 1 / 1500, haze: 0.2 },
-    water: { level: 0, deep: '#0f3043', shallow: '#3a7c7e', absorb: 7 },
+    name: 'Aurora Bay',
+    subtitle: 'A hand-built bay metropolis and the 600 m Aurora Spire',
+    seed: 6060,
+    heightFn: auroraHeight,
+    airbaseNear: [-1600, 2750],
+    airbaseFixed: { x: AIRPORT.x, z: AIRPORT.z, heading: AIRPORT.heading, elevation: CITY_Y },
+    lighting: { elevation: 30, azimuth: 205, turbidity: 3.0, rayleigh: 1.25, mie: 0.0045, mieG: 0.82, exposure: 0.41 },
+    fog: { density: 1 / 38000, falloff: 1 / 1600, haze: 0.18 },
+    water: { level: 0, deep: '#0d2f45', shallow: '#3c8088', absorb: 7 },
     palette: {
-      sand: '#cdbf98', grass1: '#5a7a3a', grass2: '#7d8c4a', forest: '#2c4524',
-      rock1: '#6c675e', rock2: '#46433e', snow: '#f2f4f7', dirt: '#6e5a3e',
+      sand: '#d2c49c', grass1: '#5b7d3a', grass2: '#86934c', forest: '#2d4826',
+      rock1: '#6e6a60', rock2: '#47443f', snow: '#f2f4f7', dirt: '#6e5a3e',
+      fieldA: '#c6b35e', fieldB: '#7d6040', fieldC: '#9cb851',
     },
-    snowLine: 1700, beach: 6, forest: 0.55, fields: 0.35, strata: 0.0,
-    clouds: { density: 0.7, base: 1700, top: 2700 },
-    trees: { kind: 'broadleaf', density: 0.7, maxAlt: 1100 },
+    snowLine: 1500, beach: 5, forest: 0.6, fields: 0.45, strata: 0.0,
+    clouds: { density: 0.65, base: 1800, top: 2800 },
+    trees: { kind: 'broadleaf', density: 0.75, maxAlt: 1100 },
     groundAmbient: '#4f5a44',
-    airport: 'civil', localTime: '10:40',
+    airport: 'civil', localTime: '16:20',
     city: {
-      x: -400, z: 1200, radius: 6400, cell: 120, street: 18, seed: 9137, style: 'metro', lowRise: 16, parks: 0.07,
-      districts: [{ x: -300, z: 1500, r: 1300, h: 380 }, { x: 2700, z: 450, r: 950, h: 230 }, { x: -2700, z: -1700, r: 1050, h: 170 }, { x: 1200, z: 3600, r: 900, h: 120 }],
-      port: { x: 3800, z: 5100, r: 2600 },
-      landmarks: [{ type: 'needle', x: -980, z: 2020, h: 560 }, { type: 'twin', x: 380, z: 820, h: 420 }, { type: 'stadium', x: -3600, z: 2900, r: 130, h: 42 }],
-      exclude: [{ x: -980, z: 2020, r: 70 }, { x: 380, z: 820, r: 90 }, { x: -3600, z: 2900, r: 170 }],
-      bridge: { x0: 600, x1: 2150, z: 960, deckY: 44, towerH: 150, towers: [1050, 1700] },
+      x: 400, z: -300, radius: 5000, model: 'aurora-bay', seed: 2027,
+      // downtown west on the bay, downtown east across the river, midtown (used by missions)
+      districts: [{ x: 650, z: 1150, r: 850, h: 330 }, { x: 2450, z: 650, r: 600, h: 230 }, { x: -900, z: 0, r: 900, h: 110 }],
     },
   },
   desert: {
@@ -554,10 +560,21 @@ export class MapRuntime {
     // braking surface of the runway (rain in the mountains, snow up north)
     this.runwayCondition = def.runway || { condition: 'dry', mu: 0.62 };
     this._findAirbase();
-    this.city = def.city ? new CityLayout(this, def.city) : null;
+    this.city = def.city ? (def.city.model ? new ModelCityLayout(this, def.city) : new CityLayout(this, def.city)) : null;
   }
 
   _findAirbase() {
+    if (this.def.airbaseFixed) {
+      // a hand-placed airport (Aurora Bay's runway on the downtown waterfront):
+      // the ground there is already flat, so it isn't blended into the terrain
+      const { x, z, heading, elevation } = this.def.airbaseFixed;
+      const a = (heading * Math.PI) / 180;
+      this.airbase = {
+        x, z, heading, elevation, dirX: Math.sin(a), dirZ: -Math.cos(a),
+        length: 3000, width: 50, halfL: 1500 + 350, halfW: 420, blend: 650, flatten: false,
+      };
+      return;
+    }
     const [cx, cz] = this.def.airbaseNear;
     const L = 3000;
     const wl = this.waterLevel;
@@ -615,7 +632,7 @@ export class MapRuntime {
   heightAt(x, z) {
     let h = this.base(x, z);
     const ab = this.airbase;
-    if (ab) {
+    if (ab && ab.flatten !== false) {
       const rx = x - ab.x, rz = z - ab.z;
       if (Math.abs(rx) < ab.halfL + ab.blend + ab.halfW && Math.abs(rz) < ab.halfL + ab.blend + ab.halfW) {
         const u = rx * ab.dirX + rz * ab.dirZ;

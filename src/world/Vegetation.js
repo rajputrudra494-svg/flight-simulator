@@ -138,6 +138,8 @@ export class Vegetation {
       let forest = this._forestMask(x, z);
       const urban = this.map.isUrban(x, z);
       if (urban === 1 || urban === 3) continue;
+      // a Blender-made city brings its own park and street trees
+      if (urban && this.map.city.isModel) continue;
       if (urban === 2) forest = Math.max(forest, 0.55);
       if (r > 0.08 + forest * 0.92) continue;
       const h = this.map.heightAt(x, z);

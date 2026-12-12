@@ -12,6 +12,7 @@ import { Clouds } from './Clouds.js';
 import { Vegetation } from './Vegetation.js';
 import { Airbase } from './Airbase.js';
 import { CityRenderer } from './City.js';
+import { ModelCityRenderer } from './ModelCity.js';
 import { JETS } from '../aircraft/jets.js';
 import { mulberry32 } from './noise.js';
 
@@ -121,9 +122,12 @@ export class World {
     const tu = this.terrain.material.userData.uniforms;
     tu.uNight.value = this.nightFactor;
     if (this.map.city) {
-      this.city = new CityRenderer(this.map.city, quality, scene);
+      this.city = this.map.city.isModel ? new ModelCityRenderer(this.map.city, quality, scene) : new CityRenderer(this.map.city, quality, scene);
       this.city.setNight(this.nightFactor);
-      this._roads(tu);
+      // a Blender-made city streams its model in; the game waits on this
+      this.ready = this.city.ready || null;
+      // highways to an outlying airport; Aurora Bay's airport is in the city
+      if (!this.map.city.isModel) this._roads(tu);
     }
 
     // Image based lighting for metallic aircraft

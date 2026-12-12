@@ -67,6 +67,15 @@ const terrainShaderPars = /* glsl */ `
     if ( g.x < 0.0 || g.y < 0.0 || g.x >= uCityN || g.y >= uCityN ) return;
     float type = floor( texture2D( uCityTex, ( floor( g ) + 0.5 ) / uCityN ).r * 255.0 + 0.5 );
     if ( type < 0.5 ) return;
+    if ( type > 3.5 ) {
+      // a modelled city (Aurora Bay) draws its own streets; under and beyond
+      // them paint plain paving (4) or lawn (5) with a faint sodium glow at night
+      vec3 pave = vec3( 0.135, 0.138, 0.142 ) * ( 0.9 + 0.2 * nC.g );
+      vec3 lawn = mix( uGrass1, uForestCol, 0.3 ) * ( 0.85 + 0.3 * nC.b );
+      col = type < 4.5 ? pave : lawn;
+      tCityEmit += uNight * uNight * vec3( 1.0, 0.62, 0.28 ) * ( type < 4.5 ? 0.05 : 0.01 );
+      return;
+    }
     float C = uCityCell.x;
     vec2 f = fract( g ) * C;
     vec2 e = min( f, C - f );
@@ -288,7 +297,7 @@ export function createTerrainMaterial(mapDef, quality, map = null) {
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + terrainBump)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += tCityEmit;');
   };
-  mat.customProgramCacheKey = () => 'terrain-v3';
+  mat.customProgramCacheKey = () => 'terrain-v4';
   mat.userData.uniforms = uniforms;
   return mat;
 }

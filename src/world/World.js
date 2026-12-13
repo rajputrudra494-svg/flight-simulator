@@ -54,7 +54,18 @@ export class World {
       atmoCols.toward = toward;
     }
     this.fogColors = atmoCols;
-    scene.fog = new THREE.FogExp2(new THREE.Color().setRGB(...atmoCols.away, THREE.LinearSRGBColorSpace), def.fog.density * (night ? 1.25 : 1));
+    // overcast maps (Harbour City's monsoon deck): soft grey haze, weak
+    // direct sun with faint shadows, a stronger sky fill
+    const oc = night ? 0 : def.overcast || 0;
+    if (oc > 0) {
+      const grey = (c) => { const l = (c[0] + c[1] + c[2]) / 3; return c.map((v) => v + (l * 1.05 - v) * oc * 0.75); };
+      atmoCols.away = grey(atmoCols.away);
+      atmoCols.toward = grey(atmoCols.toward);
+      atmo.fogAway.set(atmoCols.away);
+      atmo.fogToward.set(atmoCols.toward);
+    }
+    this.overcast = oc;
+    scene.fog = new THREE.FogExp2(new THREE.Color().setRGB(...atmoCols.away, THREE.LinearSRGBColorSpace), def.fog.density * (night ? 1.25 : 1) * (1 + 0.5 * oc));
 
     this.sky = new SkyDome();
     const groundAmb = new THREE.Color(def.groundAmbient);
@@ -76,6 +87,10 @@ export class World {
       elevFactor = THREE.MathUtils.smoothstep(this.sunDir.y, -0.02, 0.25);
       sunIntensity = 6.2 * (0.35 + 0.65 * elevFactor);
     }
+    if (oc > 0) {
+      sunIntensity *= 1 - 0.62 * oc;
+      this.sunColor.lerp(new THREE.Color(1, 1, 1), oc * 0.5);
+    }
     this.sun = new THREE.DirectionalLight(this.sunColor, sunIntensity);
     this.lightDir = lightDir;
     this.sun.position.copy(lightDir).multiplyScalar(1000);
@@ -90,6 +105,8 @@ export class World {
       this.sun.shadow.bias = -0.0004;
       this.sun.shadow.normalBias = 0.6;
       this.sun.shadow.camera.updateProjectionMatrix();
+      // soft daylight under cloud: shadows stay, but faint
+      if (oc > 0 && 'intensity' in this.sun.shadow) this.sun.shadow.intensity = 1 - 0.55 * oc;
     }
 
     const zen = night ? [0.004, 0.006, 0.015] : skyColorJS({ x: 0, y: 1, z: 0 }, this.sunDir, lighting);
@@ -103,7 +120,11 @@ export class World {
         THREE.LinearSRGBColorSpace,
       );
     const hemiGround = night ? new THREE.Color(0.012, 0.012, 0.016) : groundAmb;
-    this.hemi = new THREE.HemisphereLight(skyAmb, hemiGround, night ? 1.3 : 1.5);
+    if (oc > 0) {
+      const l = (skyAmb.r + skyAmb.g + skyAmb.b) / 3;
+      skyAmb.lerp(new THREE.Color(l, l, l * 1.02), oc * 0.7);
+    }
+    this.hemi = new THREE.HemisphereLight(skyAmb, hemiGround, (night ? 1.3 : 1.5) * (1 + 0.55 * oc));
     scene.add(this.hemi);
     this.skyAmbient = skyAmb;
 

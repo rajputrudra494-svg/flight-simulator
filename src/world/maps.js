@@ -289,7 +289,7 @@ export const MAPS = {
     id: 'pacific',
     runway: { condition: 'dry', mu: 0.62 },
     name: 'Pacific Atoll',
-    subtitle: 'Turquoise lagoons, volcanic islands',
+    subtitle: 'Turquoise lagoons, volcanic islands and a pastel fishing village',
     seed: 1337,
     heightFn: pacificHeight,
     airbaseNear: [0, 0],
@@ -304,12 +304,18 @@ export const MAPS = {
     clouds: { density: 1.0, base: 1300, top: 2300 },
     trees: { kind: 'tropical', density: 1.0, maxAlt: 700 },
     groundAmbient: '#5a6a48',
+    // a coastal village of pastel stucco houses with louvred shutters and hip roofs
+    city: {
+      x: -6600, z: 3900, radius: 1300, cell: 80, street: 11, seed: 9101, style: 'tropical', parks: 0.06, town: true,
+      landmarks: [{ type: 'church', x: -6600, z: 3900, style: 7, h: 14, spire: 6 }],
+      exclude: [{ x: -6600, z: 3900, r: 40 }],
+    },
   },
   canyon: {
     id: 'canyon',
     runway: { condition: 'dry', mu: 0.62 },
     name: 'Red Canyon',
-    subtitle: 'Desert mesas and a deep river gorge',
+    subtitle: 'Desert mesas, a deep river gorge and an adobe pueblo',
     seed: 4242,
     heightFn: canyonHeight,
     airbaseNear: [-6000, 6000],
@@ -324,12 +330,18 @@ export const MAPS = {
     clouds: { density: 0.35, base: 2600, top: 3400 },
     trees: { kind: 'desert', density: 0.25, maxAlt: 900 },
     groundAmbient: '#8a5a3a',
+    // an adobe pueblo town on the plateau: flat roofs, protruding vigas, stepped rooms
+    city: {
+      x: -11600, z: 2500, radius: 950, cell: 84, street: 12, seed: 5150, style: 'adobe', parks: 0.03, town: true,
+      landmarks: [{ type: 'church', x: -11600, z: 2500, style: 8, h: 15, spire: 0 }],
+      exclude: [{ x: -11600, z: 2500, r: 40 }],
+    },
   },
   alps: {
     id: 'alps',
     runway: { condition: 'wet', mu: 0.45 },
     name: 'Alpine Peaks',
-    subtitle: 'Glaciers, knife-edge ridges and lakes',
+    subtitle: 'Glaciers, knife-edge ridges and a timber-chalet village',
     seed: 9001,
     heightFn: alpsHeight,
     airbaseNear: [0, 0],
@@ -344,12 +356,18 @@ export const MAPS = {
     clouds: { density: 0.8, base: 3200, top: 4400 },
     trees: { kind: 'conifer', density: 1.0, maxAlt: 1800 },
     groundAmbient: '#4a5a44',
+    // an alpine village: stone ground floors, timber upper storeys, wide eaves and balconies
+    city: {
+      x: 6100, z: -2200, radius: 1050, cell: 80, street: 11, seed: 7340, style: 'alpine', parks: 0.06, town: true,
+      landmarks: [{ type: 'church', x: 6100, z: -2200, style: 11, h: 24, spire: 9, spireKind: 'onion' }],
+      exclude: [{ x: 6100, z: -2200, r: 40 }],
+    },
   },
   arctic: {
     id: 'arctic',
     runway: { condition: 'snow', mu: 0.3 },
     name: 'Frozen Fjords',
-    subtitle: 'Low polar sun over icy channels',
+    subtitle: 'Low polar sun over icy channels and a painted fishing town',
     seed: 777,
     heightFn: arcticHeight,
     airbaseNear: [-4000, -3000],
@@ -364,12 +382,18 @@ export const MAPS = {
     clouds: { density: 0.9, base: 1500, top: 2500 },
     trees: { kind: 'snowconifer', density: 0.45, maxAlt: 500 },
     groundAmbient: '#8a96a4',
+    // a fjord fishing town of painted timber houses with steep black roofs
+    city: {
+      x: -6400, z: 5800, radius: 1150, cell: 78, street: 11, seed: 6060, style: 'nordic', parks: 0.04, town: true,
+      landmarks: [{ type: 'church', x: -6400, z: 5800, style: 10, h: 18, spire: 16 }],
+      exclude: [{ x: -6400, z: 5800, r: 40 }],
+    },
   },
   highlands: {
     id: 'highlands',
     runway: { condition: 'wet', mu: 0.45 },
     name: 'Green Highlands',
-    subtitle: 'Patchwork farmland, rivers and coast at sunset',
+    subtitle: 'Farmland, a granite market town and a castle on the crag',
     seed: 2024,
     heightFn: highlandsHeight,
     airbaseNear: [3000, 4000],
@@ -384,6 +408,13 @@ export const MAPS = {
     clouds: { density: 0.75, base: 1600, top: 2600 },
     trees: { kind: 'broadleaf', density: 0.9, maxAlt: 900 },
     groundAmbient: '#4a5638',
+    // a granite market town under a castle on the crag to its west
+    city: {
+      x: 6500, z: 11700, radius: 1150, cell: 84, street: 12, seed: 1314, style: 'highland', parks: 0.05, town: true,
+      landmarks: [{ type: 'church', x: 6500, z: 11700, style: 11, h: 24, spire: 20 }],
+      exclude: [{ x: 6500, z: 11700, r: 40 }],
+      castle: { x: 4400, z: 10400, r: 72, seed: 1307 },
+    },
   },
   // Aurora Bay: a hand-built waterfront metropolis modelled in Blender
   // (blender/aurora_bay_city.py) - a bay skyline led by the 600 m Aurora
@@ -422,7 +453,7 @@ export const MAPS = {
     id: 'desert',
     runway: { condition: 'dry', mu: 0.6 },
     name: 'Desert Metropolis',
-    subtitle: 'Supertall towers on a golden coast at dusk',
+    subtitle: 'Mashrabiya old quarters and supertall towers on a golden coast',
     seed: 8686,
     heightFn: desertHeight,
     airbaseNear: [9500, -3500],
@@ -450,7 +481,7 @@ export const MAPS = {
     id: 'harbour',
     runway: { condition: 'wet', mu: 0.5 },
     name: 'Harbour City',
-    subtitle: 'Supertall towers between the mountains and the sea',
+    subtitle: 'An overcast Indian metropolis between the hills and the sea',
     seed: 8521,
     heightFn: harbourHeight,
     airbaseNear: [-15000, 400],
@@ -462,12 +493,14 @@ export const MAPS = {
       rock1: '#6a675e', rock2: '#46443e', snow: '#f2f4f7', dirt: '#6e5a3e',
     },
     snowLine: 99999, beach: 5, forest: 0.95, fields: 0.0, strata: 0.0,
-    clouds: { density: 0.85, base: 900, top: 1900 },
+    // monsoon overcast: a low grey deck, soft light, damp streets
+    overcast: 0.85,
+    clouds: { density: 1.0, base: 700, top: 1900 },
     trees: { kind: 'tropical', density: 1.0, maxAlt: 1100 },
     groundAmbient: '#4a5a40',
     airport: 'civil', localTime: '14:20',
     city: {
-      x: 0, z: 0, radius: 7600, cell: 110, street: 16, seed: 6619, style: 'metro', lowRise: 24, parks: 0.04, pitched: 0.05,
+      x: 0, z: 0, radius: 7600, cell: 110, street: 16, seed: 6619, style: 'indian', lowRise: 24, parks: 0.04, pitched: 0.05,
       shape: (x) => Math.abs(x) < 9800,
       districts: [{ x: -900, z: -1250, r: 1500, h: 430 }, { x: 1800, z: 1450, r: 1400, h: 380 }, { x: -4200, z: -1300, r: 1300, h: 300 }, { x: 4600, z: 1400, r: 1300, h: 260 }, { x: 0, z: 0, r: 6000, h: 90 }],
       port: { x: 6500, z: 1300, r: 1700 },
@@ -479,7 +512,7 @@ export const MAPS = {
     id: 'rivergate',
     runway: { condition: 'dry', mu: 0.6 },
     name: 'Rivergate',
-    subtitle: 'Old-town rooftops, a cathedral dome and bridges over the river',
+    subtitle: 'Haussmann boulevards, old-town rooftops and a cathedral dome',
     seed: 3307,
     heightFn: rivergateHeight,
     airbaseNear: [11500, 2500],
@@ -507,7 +540,7 @@ export const MAPS = {
     id: 'lakeshore',
     runway: { condition: 'dry', mu: 0.6 },
     name: 'Lakeshore',
-    subtitle: 'A grid skyline standing on the shore of a great lake',
+    subtitle: 'Brownstone streets and an art-deco skyline on a great lake',
     seed: 4417,
     heightFn: lakeshoreHeight,
     airbaseNear: [-13000, -2500],
@@ -524,7 +557,7 @@ export const MAPS = {
     groundAmbient: '#4f5a44',
     airport: 'civil', localTime: '16:30',
     city: {
-      x: -1200, z: 0, radius: 7800, cell: 120, street: 18, seed: 1871, style: 'metro', lowRise: 13, parks: 0.09, pitched: 0.65,
+      x: -1200, z: 0, radius: 7800, cell: 120, street: 18, seed: 1871, style: 'american', lowRise: 13, parks: 0.09, pitched: 0.65,
       districts: [{ x: 1500, z: -600, r: 1300, h: 420 }, { x: 1900, z: 2400, r: 800, h: 230 }, { x: 900, z: -3200, r: 900, h: 150 }, { x: -2600, z: 0, r: 4000, h: 40 }],
       landmarks: [{ type: 'supertall', x: 900, z: -900, h: 442 }, { type: 'twin', x: 1900, z: 400, h: 340 }, { type: 'stadium', x: 2150, z: 1500, r: 125, h: 40 }],
       exclude: [{ x: 900, z: -900, r: 120 }, { x: 1900, z: 400, r: 90 }, { x: 2150, z: 1500, r: 165 }],
@@ -699,7 +732,7 @@ export class MapRuntime {
       if (this.airbase && Math.hypot(px - this.airbase.x, pz - this.airbase.z) < 2200 && !opts.allowAirbase) continue;
       if (this.city && !opts.allowUrban) {
         const t = this.city.typeAt(px, pz);
-        if (t === 1 || t === 3) continue;
+        if (t === 1 || t === 3 || t === 5) continue;
       }
       this.normalAt(px, pz, n);
       const slope = 1 - n.y;

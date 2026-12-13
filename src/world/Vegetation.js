@@ -137,7 +137,7 @@ export class Vegetation {
       const r = rand();
       let forest = this._forestMask(x, z);
       const urban = this.map.isUrban(x, z);
-      if (urban === 1 || urban === 3) continue;
+      if (urban === 1 || urban === 3 || urban === 5) continue;
       // a Blender-made city brings its own park and street trees
       if (urban && this.map.city.isModel) continue;
       if (urban === 2) forest = Math.max(forest, 0.55);

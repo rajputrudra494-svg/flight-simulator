@@ -1,0 +1,1086 @@
+{
+ "ARCH": {
+  "TROPICAL": 7,
+  "ADOBE": 8,
+  "CHALET": 9,
+  "NORDIC": 10,
+  "STONE": 11,
+  "INDIAN": 12,
+  "BROWNSTONE": 13,
+  "HAUSSMANN": 14,
+  "DECO": 15,
+  "ARABIC": 16,
+  "KEEP": 17
+ },
+ "profiles": {
+  "tropical": {
+   "id": 7,
+   "name": "tropical",
+   "floorH": 3.2,
+   "groundH": 3.5,
+   "colW": 3,
+   "winW": 0.42,
+   "winH": 0.52,
+   "winB": 0.26,
+   "wall": 0,
+   "ground": 3,
+   "walls": [
+    [
+     0.95,
+     0.93,
+     0.88
+    ],
+    [
+     0.93,
+     0.72,
+     0.62
+    ],
+    [
+     0.72,
+     0.86,
+     0.78
+    ],
+    [
+     0.96,
+     0.86,
+     0.58
+    ],
+    [
+     0.66,
+     0.8,
+     0.9
+    ],
+    [
+     0.98,
+     0.97,
+     0.95
+    ]
+   ],
+   "trim": [
+    0.97,
+    0.96,
+    0.94
+   ],
+   "shutters": [
+    [
+     0.16,
+     0.45,
+     0.42
+    ],
+    [
+     0.2,
+     0.36,
+     0.55
+    ],
+    [
+     0.95,
+     0.95,
+     0.92
+    ],
+    [
+     0.42,
+     0.6,
+     0.3
+    ]
+   ],
+   "roof": "hip",
+   "roofCols": [
+    [
+     0.62,
+     0.3,
+     0.2
+    ],
+    [
+     0.2,
+     0.45,
+     0.45
+    ],
+    [
+     0.7,
+     0.36,
+     0.24
+    ],
+    [
+     0.85,
+     0.85,
+     0.82
+    ]
+   ],
+   "overhang": 0.9,
+   "pitch": 0.42,
+   "parts": {
+    "sill": 1,
+    "shutters": 1,
+    "verandah": 1
+   }
+  },
+  "adobe": {
+   "id": 8,
+   "name": "adobe",
+   "floorH": 3,
+   "groundH": 3.2,
+   "colW": 3.4,
+   "winW": 0.32,
+   "winH": 0.42,
+   "winB": 0.32,
+   "wall": 5,
+   "ground": 3,
+   "walls": [
+    [
+     0.72,
+     0.52,
+     0.38
+    ],
+    [
+     0.78,
+     0.6,
+     0.44
+    ],
+    [
+     0.66,
+     0.46,
+     0.34
+    ],
+    [
+     0.82,
+     0.68,
+     0.52
+    ],
+    [
+     0.7,
+     0.56,
+     0.44
+    ]
+   ],
+   "trim": [
+    0.32,
+    0.22,
+    0.14
+   ],
+   "shutters": [
+    [
+     0.22,
+     0.4,
+     0.52
+    ],
+    [
+     0.35,
+     0.22,
+     0.14
+    ]
+   ],
+   "roof": "flat",
+   "parapet": 0.7,
+   "parts": {
+    "vigas": 1,
+    "lintel": 1,
+    "portal": 1,
+    "canales": 1
+   }
+  },
+  "chalet": {
+   "id": 9,
+   "name": "chalet",
+   "floorH": 2.8,
+   "groundH": 3,
+   "colW": 2.6,
+   "winW": 0.46,
+   "winH": 0.54,
+   "winB": 0.24,
+   "wall": 4,
+   "ground": 3,
+   "walls": [
+    [
+     0.62,
+     0.42,
+     0.26
+    ],
+    [
+     0.55,
+     0.36,
+     0.22
+    ],
+    [
+     0.68,
+     0.48,
+     0.3
+    ],
+    [
+     0.48,
+     0.32,
+     0.2
+    ]
+   ],
+   "trim": [
+    0.92,
+    0.9,
+    0.84
+   ],
+   "shutters": [
+    [
+     0.18,
+     0.38,
+     0.22
+    ],
+    [
+     0.6,
+     0.18,
+     0.12
+    ],
+    [
+     0.75,
+     0.6,
+     0.3
+    ]
+   ],
+   "roof": "chalet",
+   "roofCols": [
+    [
+     0.26,
+     0.24,
+     0.22
+    ],
+    [
+     0.36,
+     0.3,
+     0.26
+    ],
+    [
+     0.42,
+     0.4,
+     0.38
+    ]
+   ],
+   "overhang": 1.6,
+   "pitch": 0.32,
+   "parts": {
+    "sill": 1,
+    "shutters": 1,
+    "woodBalcony": 1,
+    "flowers": 1,
+    "rafters": 1
+   }
+  },
+  "nordic": {
+   "id": 10,
+   "name": "nordic",
+   "floorH": 2.9,
+   "groundH": 3,
+   "colW": 2.7,
+   "winW": 0.4,
+   "winH": 0.5,
+   "winB": 0.28,
+   "wall": 3,
+   "ground": 3,
+   "walls": [
+    [
+     0.55,
+     0.12,
+     0.08
+    ],
+    [
+     0.85,
+     0.62,
+     0.22
+    ],
+    [
+     0.92,
+     0.91,
+     0.88
+    ],
+    [
+     0.34,
+     0.42,
+     0.48
+    ],
+    [
+     0.24,
+     0.34,
+     0.26
+    ],
+    [
+     0.6,
+     0.14,
+     0.1
+    ]
+   ],
+   "trim": [
+    0.95,
+    0.95,
+    0.93
+   ],
+   "roof": "steep",
+   "roofCols": [
+    [
+     0.12,
+     0.12,
+     0.13
+    ],
+    [
+     0.2,
+     0.2,
+     0.21
+    ],
+    [
+     0.42,
+     0.12,
+     0.1
+    ]
+   ],
+   "overhang": 0.5,
+   "pitch": 0.95,
+   "parts": {
+    "sill": 1,
+    "cornerBoards": 1,
+    "chimney": 1
+   }
+  },
+  "stone": {
+   "id": 11,
+   "name": "stone",
+   "floorH": 3.1,
+   "groundH": 3.3,
+   "colW": 2.9,
+   "winW": 0.38,
+   "winH": 0.56,
+   "winB": 0.22,
+   "wall": 2,
+   "ground": 3,
+   "walls": [
+    [
+     0.56,
+     0.55,
+     0.52
+    ],
+    [
+     0.62,
+     0.6,
+     0.56
+    ],
+    [
+     0.5,
+     0.5,
+     0.49
+    ],
+    [
+     0.66,
+     0.6,
+     0.52
+    ],
+    [
+     0.58,
+     0.52,
+     0.46
+    ]
+   ],
+   "trim": [
+    0.92,
+    0.92,
+    0.9
+   ],
+   "roof": "steep",
+   "roofCols": [
+    [
+     0.22,
+     0.24,
+     0.27
+    ],
+    [
+     0.27,
+     0.28,
+     0.31
+    ],
+    [
+     0.32,
+     0.32,
+     0.34
+    ]
+   ],
+   "overhang": 0.3,
+   "pitch": 0.85,
+   "parts": {
+    "sill": 1,
+    "lintel": 1,
+    "chimney": 2,
+    "doorHood": 1
+   }
+  },
+  "indian": {
+   "id": 12,
+   "name": "indian",
+   "floorH": 3,
+   "groundH": 3.8,
+   "colW": 3.1,
+   "winW": 0.5,
+   "winH": 0.46,
+   "winB": 0.3,
+   "wall": 6,
+   "ground": 1,
+   "walls": [
+    [
+     0.78,
+     0.66,
+     0.45
+    ],
+    [
+     0.75,
+     0.52,
+     0.42
+    ],
+    [
+     0.55,
+     0.62,
+     0.68
+    ],
+    [
+     0.72,
+     0.72,
+     0.66
+    ],
+    [
+     0.8,
+     0.62,
+     0.6
+    ],
+    [
+     0.62,
+     0.66,
+     0.52
+    ],
+    [
+     0.68,
+     0.6,
+     0.5
+    ],
+    [
+     0.82,
+     0.8,
+     0.74
+    ]
+   ],
+   "trim": [
+    0.8,
+    0.79,
+    0.75
+   ],
+   "roof": "flat",
+   "parapet": 1,
+   "parts": {
+    "chajja": 1,
+    "balcony": 1,
+    "grille": 1,
+    "ac": 1,
+    "tanks": 1,
+    "signs": 1
+   }
+  },
+  "brownstone": {
+   "id": 13,
+   "name": "brownstone",
+   "floorH": 3.4,
+   "groundH": 3.6,
+   "colW": 2.4,
+   "winW": 0.52,
+   "winH": 0.58,
+   "winB": 0.2,
+   "wall": 1,
+   "ground": 3,
+   "walls": [
+    [
+     0.52,
+     0.27,
+     0.2
+    ],
+    [
+     0.45,
+     0.24,
+     0.18
+    ],
+    [
+     0.6,
+     0.34,
+     0.24
+    ],
+    [
+     0.38,
+     0.22,
+     0.17
+    ],
+    [
+     0.62,
+     0.42,
+     0.3
+    ]
+   ],
+   "trim": [
+    0.82,
+    0.78,
+    0.7
+   ],
+   "roof": "flat",
+   "parapet": 0.6,
+   "parts": {
+    "sill": 1,
+    "lintel": 1,
+    "cornice": 2,
+    "stoop": 1,
+    "fireEscape": 1
+   }
+  },
+  "haussmann": {
+   "id": 14,
+   "name": "haussmann",
+   "floorH": 3.2,
+   "groundH": 4.6,
+   "colW": 2.9,
+   "winW": 0.46,
+   "winH": 0.66,
+   "winB": 0.1,
+   "wall": 2,
+   "ground": 1,
+   "walls": [
+    [
+     0.88,
+     0.83,
+     0.72
+    ],
+    [
+     0.85,
+     0.8,
+     0.7
+    ],
+    [
+     0.9,
+     0.86,
+     0.76
+    ],
+    [
+     0.82,
+     0.76,
+     0.66
+    ]
+   ],
+   "trim": [
+    0.9,
+    0.86,
+    0.78
+   ],
+   "roof": "mansard",
+   "roofCols": [
+    [
+     0.4,
+     0.43,
+     0.46
+    ],
+    [
+     0.34,
+     0.37,
+     0.4
+    ]
+   ],
+   "overhang": 0.2,
+   "parts": {
+    "sill": 1,
+    "band": 1,
+    "cornice": 1,
+    "ironBalcony": 1,
+    "dormers": 1,
+    "chimney": 1
+   }
+  },
+  "deco": {
+   "id": 15,
+   "name": "deco",
+   "floorH": 3.6,
+   "groundH": 5,
+   "colW": 2.2,
+   "winW": 0.62,
+   "winH": 0.62,
+   "winB": 0.2,
+   "wall": 2,
+   "ground": 1,
+   "walls": [
+    [
+     0.78,
+     0.72,
+     0.6
+    ],
+    [
+     0.7,
+     0.66,
+     0.6
+    ],
+    [
+     0.82,
+     0.78,
+     0.7
+    ],
+    [
+     0.62,
+     0.56,
+     0.5
+    ]
+   ],
+   "trim": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "roof": "flat",
+   "parapet": 1.2,
+   "parts": {
+    "piers": 1,
+    "cornice": 1
+   }
+  },
+  "arabic": {
+   "id": 16,
+   "name": "arabic",
+   "floorH": 3.4,
+   "groundH": 4.2,
+   "colW": 3.6,
+   "winW": 0.34,
+   "winH": 0.5,
+   "winB": 0.28,
+   "wall": 0,
+   "ground": 2,
+   "walls": [
+    [
+     0.9,
+     0.84,
+     0.72
+    ],
+    [
+     0.86,
+     0.78,
+     0.64
+    ],
+    [
+     0.94,
+     0.9,
+     0.82
+    ],
+    [
+     0.82,
+     0.74,
+     0.62
+    ]
+   ],
+   "trim": [
+    0.95,
+    0.92,
+    0.85
+   ],
+   "roof": "flat",
+   "parapet": 1.1,
+   "parts": {
+    "mashrabiya": 1,
+    "crenel": 1,
+    "windTower": 1,
+    "lintel": 1
+   }
+  },
+  "keep": {
+   "id": 17,
+   "name": "keep",
+   "floorH": 4.5,
+   "groundH": 6,
+   "colW": 4.5,
+   "winW": 0.16,
+   "winH": 0.4,
+   "winB": 0.3,
+   "wall": 2,
+   "ground": 0,
+   "walls": [
+    [
+     0.55,
+     0.53,
+     0.5
+    ],
+    [
+     0.6,
+     0.57,
+     0.52
+    ]
+   ],
+   "trim": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "roof": "flat",
+   "parapet": 0,
+   "parts": {
+    "crenel": 2
+   }
+  }
+ },
+ "flavors": {
+  "tropical": {
+   "low": [
+    7
+   ],
+   "mid": [
+    7
+   ],
+   "attached": false,
+   "core": 0.35,
+   "plot": [
+    9,
+    14
+   ],
+   "depth": [
+    8,
+    12
+   ],
+   "house": [
+    8,
+    12
+   ],
+   "floors": [
+    1,
+    3
+   ],
+   "midFloors": [
+    3,
+    4
+   ],
+   "vary": 0.35,
+   "lamp": "simple",
+   "trees": "palm",
+   "pave": [
+    0.78,
+    0.74,
+    0.66
+   ],
+   "cars": 0.25,
+   "walls": 0
+  },
+  "adobe": {
+   "low": [
+    8
+   ],
+   "mid": [
+    8
+   ],
+   "attached": false,
+   "core": 0.45,
+   "plot": [
+    10,
+    16
+   ],
+   "depth": [
+    9,
+    14
+   ],
+   "house": [
+    9,
+    15
+   ],
+   "floors": [
+    1,
+    2
+   ],
+   "midFloors": [
+    2,
+    3
+   ],
+   "vary": 0.35,
+   "lamp": "simple",
+   "trees": "desert",
+   "pave": [
+    0.66,
+    0.5,
+    0.38
+   ],
+   "cars": 0.2,
+   "walls": 1,
+   "stepped": 0.6
+  },
+  "alpine": {
+   "low": [
+    9
+   ],
+   "mid": [
+    9
+   ],
+   "attached": false,
+   "core": 0.3,
+   "plot": [
+    10,
+    14
+   ],
+   "depth": [
+    10,
+    13
+   ],
+   "house": [
+    10,
+    13
+   ],
+   "floors": [
+    2,
+    3
+   ],
+   "midFloors": [
+    3,
+    4
+   ],
+   "vary": 0.35,
+   "lamp": "lantern",
+   "trees": "conifer",
+   "pave": [
+    0.55,
+    0.54,
+    0.52
+   ],
+   "cars": 0.25,
+   "walls": 0
+  },
+  "nordic": {
+   "low": [
+    10
+   ],
+   "mid": [
+    10
+   ],
+   "attached": false,
+   "core": 0.3,
+   "plot": [
+    8,
+    12
+   ],
+   "depth": [
+    8,
+    11
+   ],
+   "house": [
+    8,
+    11
+   ],
+   "floors": [
+    1,
+    3
+   ],
+   "midFloors": [
+    3,
+    4
+   ],
+   "vary": 0.35,
+   "lamp": "simple",
+   "trees": "birch",
+   "pave": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "cars": 0.25,
+   "walls": 0
+  },
+  "highland": {
+   "low": [
+    11
+   ],
+   "mid": [
+    11
+   ],
+   "attached": true,
+   "core": 0.5,
+   "plot": [
+    6,
+    10
+   ],
+   "depth": [
+    9,
+    12
+   ],
+   "house": [
+    8,
+    11
+   ],
+   "floors": [
+    2,
+    3
+   ],
+   "midFloors": [
+    3,
+    4
+   ],
+   "vary": 0.35,
+   "lamp": "lantern",
+   "trees": "broadleaf",
+   "pave": [
+    0.46,
+    0.46,
+    0.47
+   ],
+   "cars": 0.3,
+   "walls": 0
+  },
+  "indian": {
+   "low": [
+    12
+   ],
+   "mid": [
+    12
+   ],
+   "attached": true,
+   "core": 1,
+   "plot": [
+    9,
+    16
+   ],
+   "depth": [
+    12,
+    18
+   ],
+   "house": [
+    12,
+    16
+   ],
+   "floors": [
+    3,
+    6
+   ],
+   "midFloors": [
+    10,
+    22
+   ],
+   "vary": 0.45,
+   "midMode": "slabs",
+   "lamp": "tall",
+   "trees": "broadleaf",
+   "pave": [
+    0.5,
+    0.48,
+    0.45
+   ],
+   "cars": 0.7,
+   "walls": 1
+  },
+  "american": {
+   "low": [
+    13
+   ],
+   "mid": [
+    15,
+    15,
+    13
+   ],
+   "attached": true,
+   "core": 1,
+   "plot": [
+    7,
+    11
+   ],
+   "depth": [
+    13,
+    17
+   ],
+   "house": [
+    8,
+    11
+   ],
+   "floors": [
+    3,
+    5
+   ],
+   "midFloors": [
+    7,
+    16
+   ],
+   "vary": 0.18,
+   "lamp": "cobra",
+   "trees": "broadleaf",
+   "pave": [
+    0.58,
+    0.57,
+    0.55
+   ],
+   "cars": 0.6,
+   "walls": 0
+  },
+  "euro": {
+   "low": [
+    14,
+    14,
+    6
+   ],
+   "mid": [
+    14
+   ],
+   "attached": true,
+   "core": 1,
+   "plot": [
+    16,
+    26
+   ],
+   "depth": [
+    13,
+    17
+   ],
+   "house": [
+    10,
+    14
+   ],
+   "floors": [
+    5,
+    6
+   ],
+   "midFloors": [
+    6,
+    7
+   ],
+   "vary": 0.35,
+   "lamp": "ornate",
+   "trees": "plane",
+   "pave": [
+    0.62,
+    0.6,
+    0.56
+   ],
+   "cars": 0.6,
+   "walls": 0
+  },
+  "gulf": {
+   "low": [
+    16
+   ],
+   "mid": [
+    16
+   ],
+   "attached": false,
+   "core": 0.45,
+   "plot": [
+    20,
+    30
+   ],
+   "depth": [
+    14,
+    18
+   ],
+   "house": [
+    14,
+    22
+   ],
+   "floors": [
+    1,
+    3
+   ],
+   "midFloors": [
+    5,
+    9
+   ],
+   "vary": 0.35,
+   "lamp": "tall",
+   "trees": "palm",
+   "pave": [
+    0.78,
+    0.7,
+    0.58
+   ],
+   "cars": 0.5,
+   "walls": 1
+  }
+ }
+}

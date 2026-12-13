@@ -39,6 +39,11 @@ const terrainShaderPars = /* glsl */ `
   varying vec3 vTPos;
   varying vec3 vTNormal;
   vec3 tCityEmit = vec3( 0.0 );
+  // Blender-baked paving (public/kits): pavers on sidewalks, aggregate on roads
+  uniform sampler2D uPavers;
+  uniform sampler2D uAsph;
+  uniform float uPaveTex;
+  float tPaved = 0.0;
 
   float tSegDist( vec2 p, vec2 a, vec2 b ) {
     vec2 pa = p - a, ba = b - a;
@@ -51,6 +56,7 @@ const terrainShaderPars = /* glsl */ `
   void cityPaint( inout vec3 col, vec2 p, vec4 nC, vec4 nD ) {
     float px = max( fwidth( p.x ), fwidth( p.y ) );
     vec3 asphalt = vec3( 0.13, 0.135, 0.14 ) * ( 0.9 + 0.25 * nD.r );
+    asphalt *= mix( vec3( 1.0 ), texture2D( uAsph, p / 3.0 ).rgb / 0.74, uPaveTex );
     vec3 sodium = vec3( 1.0, 0.62, 0.28 );
     for ( int i = 0; i < 4; i++ ) {
       if ( float( i ) >= uRoadCount ) break;
@@ -67,6 +73,15 @@ const terrainShaderPars = /* glsl */ `
     if ( g.x < 0.0 || g.y < 0.0 || g.x >= uCityN || g.y >= uCityN ) return;
     float type = floor( texture2D( uCityTex, ( floor( g ) + 0.5 ) / uCityN ).r * 255.0 + 0.5 );
     if ( type < 0.5 ) return;
+    if ( type > 3.5 ) {
+      // a modelled city (Aurora Bay) draws its own streets; under and beyond
+      // them paint plain paving (4) or lawn (5) with a faint sodium glow at night
+      vec3 pave = vec3( 0.135, 0.138, 0.142 ) * ( 0.9 + 0.2 * nC.g );
+      vec3 lawn = mix( uGrass1, uForestCol, 0.3 ) * ( 0.85 + 0.3 * nC.b );
+      col = type < 4.5 ? pave : lawn;
+      tCityEmit += uNight * uNight * vec3( 1.0, 0.62, 0.28 ) * ( type < 4.5 ? 0.05 : 0.01 );
+      return;
+    }
     float C = uCityCell.x;
     vec2 f = fract( g ) * C;
     vec2 e = min( f, C - f );
@@ -81,6 +96,8 @@ const terrainShaderPars = /* glsl */ `
     else if ( type < 2.5 ) lot = mix( uGrass1, uForestCol, 0.3 ) * ( 0.85 + 0.3 * nC.b );
     else lot = vec3( 0.47, 0.46, 0.44 ) * ( 0.88 + 0.2 * nC.r );
     vec3 sidewalk = vec3( 0.56, 0.55, 0.52 );
+    sidewalk *= mix( vec3( 1.0 ), texture2D( uPavers, p / 1.0 ).rgb / 0.8, uPaveTex );
+    tPaved = max( road, walk * ( type < 1.5 ? 1.0 : 0.6 ) );
     float along = alongZ ? p.y : p.x;
     float centre = ( 1.0 - smoothstep( 0.18, 0.18 + aa, edge ) ) * step( 0.5, fract( along / 9.0 ) ) * ( 1.0 - smoothstep( 2.0, 6.0, px ) );
     vec3 c = mix( lot, sidewalk, walk * ( type < 1.5 ? 1.0 : 0.6 ) );
@@ -186,7 +203,7 @@ const terrainShaderPars = /* glsl */ `
 
     // fine detail
     float detailFade = smoothstep( 2500.0, 200.0, dist );
-    col *= 1.0 + ( nD.a - 0.5 ) * 0.35 * detailFade + ( nC.a - 0.5 ) * 0.2;
+    col *= 1.0 + ( ( nD.a - 0.5 ) * 0.35 * detailFade + ( nC.a - 0.5 ) * 0.2 ) * ( 1.0 - 0.8 * tPaved );
 
     // wet sand / underwater absorption
     if ( above < 0.0 ) {
@@ -216,7 +233,7 @@ const terrainBump = /* glsl */ `
       vec3 r1 = cross( dpy, normal ), r2 = cross( normal, dpx );
       float det = dot( dpx, r1 );
       vec3 grad = sign( det ) * ( dhx * r1 + dhy * r2 );
-      normal = normalize( abs( det ) * normal - grad * 1.1 * tbFade );
+      normal = normalize( abs( det ) * normal - grad * 1.1 * tbFade * ( 1.0 - 0.92 * tPaved ) );
     }
   }
 `;
@@ -272,7 +289,23 @@ export function createTerrainMaterial(mapDef, quality, map = null) {
     uTime: { value: 0 },
     uRoads: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] },
     uRoadCount: { value: 0 },
+    uPavers: { value: null },
+    uAsph: { value: null },
+    uPaveTex: { value: 0 },
   };
+  if (city) {
+    // paving textures baked in Blender (blender/shkit); faded in once loaded
+    let n = 0;
+    const load = (file, key) => new THREE.TextureLoader().load(file, (t) => {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 4;
+      uniforms[key].value = t;
+      if (++n === 2) uniforms.uPaveTex.value = 1;
+    });
+    load('./kits/pavers.png', 'uPavers');
+    load('./kits/asphalt.png', 'uAsph');
+  }
   const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
   mat.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
@@ -288,7 +321,7 @@ export function createTerrainMaterial(mapDef, quality, map = null) {
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + terrainBump)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += tCityEmit;');
   };
-  mat.customProgramCacheKey = () => 'terrain-v3';
+  mat.customProgramCacheKey = () => 'terrain-v5';
   mat.userData.uniforms = uniforms;
   return mat;
 }

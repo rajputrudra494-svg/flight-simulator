@@ -1,0 +1,2324 @@
+{
+ "version": 1,
+ "atlas": {
+  "file": "kit_atlas.jpg",
+  "grid": 4,
+  "cell": 512
+ },
+ "materials": {
+  "tropical_wall": {
+   "cell": 8,
+   "tile": 2.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "glass": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.05,
+    0.06,
+    0.07
+   ],
+   "rough": 0.06,
+   "metal": 0.7,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": true
+  },
+  "tropical_trim": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.97,
+    0.96,
+    0.94
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "tropical_accent": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.16,
+    0.45,
+    0.42
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "concrete": {
+   "cell": 5,
+   "tile": 3.0,
+   "color": [
+    0.78,
+    0.77,
+    0.74
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "wood_dark": {
+   "cell": 14,
+   "tile": 1.0,
+   "color": [
+    0.42,
+    0.28,
+    0.17
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "adobe_wall": {
+   "cell": 0,
+   "tile": 3.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "adobe_accent": {
+   "cell": 14,
+   "tile": 1.0,
+   "color": [
+    0.2,
+    0.38,
+    0.52
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "chalet_wall": {
+   "cell": 7,
+   "tile": 1.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "chalet_trim": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.92,
+    0.9,
+    0.84
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "chalet_accent": {
+   "cell": 14,
+   "tile": 1.0,
+   "color": [
+    0.18,
+    0.38,
+    0.22
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "leaves": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.12,
+    0.28,
+    0.08
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "flowers": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.75,
+    0.08,
+    0.1
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "chalet_dress": {
+   "cell": 10,
+   "tile": 2.0,
+   "color": [
+    0.95,
+    0.93,
+    0.9
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "nordic_wall": {
+   "cell": 2,
+   "tile": 1.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "nordic_trim": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.95,
+    0.95,
+    0.93
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "nordic_accent": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.55,
+    0.12,
+    0.08
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "iron": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.07,
+    0.07,
+    0.075
+   ],
+   "rough": 0.45,
+   "metal": 0.7,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "stone_wall": {
+   "cell": 1,
+   "tile": 2.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "stone_trim": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.92,
+    0.92,
+    0.9
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "stone_dress": {
+   "cell": 1,
+   "tile": 2.0,
+   "color": [
+    1.08,
+    1.06,
+    1.02
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "stone_accent": {
+   "cell": 14,
+   "tile": 1.0,
+   "color": [
+    0.1,
+    0.18,
+    0.14
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "indian_wall": {
+   "cell": 13,
+   "tile": 4.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "alu": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.32,
+    0.33,
+    0.34
+   ],
+   "rough": 0.35,
+   "metal": 0.8,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "indian_trim": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.8,
+    0.79,
+    0.75
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "ac_unit": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.86,
+    0.86,
+    0.84
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "recess": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.03,
+    0.03,
+    0.035
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "shutter_metal": {
+   "cell": 11,
+   "tile": 0.4,
+   "color": [
+    0.55,
+    0.56,
+    0.57
+   ],
+   "rough": 0.5,
+   "metal": 0.5,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "indian_sign": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.85,
+    0.75,
+    0.2
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "indian_accent": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.15,
+    0.3,
+    0.55
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "brownstone_wall": {
+   "cell": 3,
+   "tile": 1.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "sash_dark": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.1,
+    0.09,
+    0.08
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "brownstone_dress": {
+   "cell": 1,
+   "tile": 2.0,
+   "color": [
+    0.62,
+    0.48,
+    0.38
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "brownstone_accent": {
+   "cell": 14,
+   "tile": 1.0,
+   "color": [
+    0.12,
+    0.1,
+    0.09
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "brownstone_trim": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.82,
+    0.78,
+    0.7
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "cornice_metal": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.2,
+    0.19,
+    0.18
+   ],
+   "rough": 0.5,
+   "metal": 0.4,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "haussmann_wall": {
+   "cell": 1,
+   "tile": 2.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "haussmann_trim": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.9,
+    0.86,
+    0.78
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "haussmann_dress": {
+   "cell": 1,
+   "tile": 2.0,
+   "color": [
+    1.04,
+    1.02,
+    0.98
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "haussmann_accent": {
+   "cell": 14,
+   "tile": 1.0,
+   "color": [
+    0.12,
+    0.2,
+    0.16
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "awning_canvas": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.6,
+    0.12,
+    0.1
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "deco_wall": {
+   "cell": 1,
+   "tile": 2.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "deco_trim": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "deco_spandrel": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.18,
+    0.16,
+    0.13
+   ],
+   "rough": 0.4,
+   "metal": 0.5,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "deco_dress": {
+   "cell": 1,
+   "tile": 2.0,
+   "color": [
+    0.86,
+    0.82,
+    0.76
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "arabic_wall": {
+   "cell": 8,
+   "tile": 2.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "arabic_accent": {
+   "cell": 14,
+   "tile": 1.0,
+   "color": [
+    0.36,
+    0.24,
+    0.14
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "arabic_trim": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.95,
+    0.92,
+    0.85
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "keep_wall": {
+   "cell": 4,
+   "tile": 3.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "wall",
+   "glass": false
+  },
+  "keep_accent": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.3,
+    0.2,
+    0.1
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "accent",
+   "glass": false
+  },
+  "castle_stone": {
+   "cell": 4,
+   "tile": 3.0,
+   "color": [
+    0.66,
+    0.63,
+    0.58
+   ],
+   "rough": 0.92,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "castle_slate": {
+   "cell": 12,
+   "tile": 1.5,
+   "color": [
+    0.3,
+    0.32,
+    0.36
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "lead_cap": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.3,
+    0.31,
+    0.32
+   ],
+   "rough": 0.4,
+   "metal": 0.6,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "steel_pole": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.45,
+    0.46,
+    0.47
+   ],
+   "rough": 0.4,
+   "metal": 0.85,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "lamp_glow": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    1.0,
+    0.92,
+    0.75
+   ],
+   "rough": 0.3,
+   "metal": 0.0,
+   "emit": [
+    1.0,
+    0.78,
+    0.45
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "lamp_green": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.08,
+    0.16,
+    0.12
+   ],
+   "rough": 0.5,
+   "metal": 0.5,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "bark": {
+   "cell": 14,
+   "tile": 1.0,
+   "color": [
+    0.32,
+    0.25,
+    0.19
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "foliage": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.2,
+    0.33,
+    0.12
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "foliage_dark": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.1,
+    0.2,
+    0.09
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "palm_trunk": {
+   "cell": 7,
+   "tile": 0.5,
+   "color": [
+    0.5,
+    0.42,
+    0.32
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "palm_frond": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.25,
+    0.38,
+    0.14
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "birch_bark": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.85,
+    0.84,
+    0.8
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "foliage_olive": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.36,
+    0.4,
+    0.26
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "car_paint": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.6,
+    0.6,
+    0.62
+   ],
+   "rough": 0.25,
+   "metal": 0.6,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "tyre": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "chrome": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "rough": 0.15,
+   "metal": 1.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "tail_light": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.5,
+    0.03,
+    0.02
+   ],
+   "rough": 0.3,
+   "metal": 0.0,
+   "emit": [
+    0.6,
+    0.02,
+    0.01
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "tank_black": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "chimney_brick": {
+   "cell": 3,
+   "tile": 1.0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "chimney_pot": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.55,
+    0.3,
+    0.2
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "chimney_stone": {
+   "cell": 1,
+   "tile": 2.0,
+   "color": [
+    0.62,
+    0.6,
+    0.57
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "prop_plaster": {
+   "cell": 8,
+   "tile": 2.0,
+   "color": [
+    0.9,
+    0.84,
+    0.72
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "zinc": {
+   "cell": 11,
+   "tile": 2.0,
+   "color": [
+    0.42,
+    0.45,
+    0.48
+   ],
+   "rough": 0.45,
+   "metal": 0.6,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  },
+  "door_steel": {
+   "cell": -1,
+   "tile": 1.0,
+   "color": [
+    0.3,
+    0.32,
+    0.33
+   ],
+   "rough": 0.5,
+   "metal": 0.4,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "tint": "",
+   "glass": false
+  }
+ },
+ "styles": {
+  "tropical": [
+   "corner",
+   "door",
+   "gwin",
+   "top",
+   "verandah",
+   "win"
+  ],
+  "adobe": [
+   "corner",
+   "door",
+   "gwin",
+   "portal",
+   "top",
+   "win"
+  ],
+  "chalet": [
+   "bal",
+   "corner",
+   "door",
+   "gwin",
+   "top",
+   "win"
+  ],
+  "nordic": [
+   "corner",
+   "door",
+   "gwin",
+   "top",
+   "win"
+  ],
+  "stone": [
+   "corner",
+   "door",
+   "gwin",
+   "top",
+   "win"
+  ],
+  "indian": [
+   "ac",
+   "bal",
+   "cage",
+   "corner",
+   "door",
+   "grille",
+   "gwin",
+   "shop",
+   "shop2",
+   "top",
+   "win"
+  ],
+  "brownstone": [
+   "corner",
+   "door",
+   "fire",
+   "fire_b",
+   "gwin",
+   "top",
+   "win"
+  ],
+  "haussmann": [
+   "bal",
+   "corner",
+   "door",
+   "shop",
+   "shop2",
+   "top",
+   "win"
+  ],
+  "deco": [
+   "corner",
+   "door",
+   "shop",
+   "top",
+   "win"
+  ],
+  "arabic": [
+   "arch",
+   "bal",
+   "corner",
+   "door",
+   "gwin",
+   "top",
+   "win"
+  ],
+  "keep": [
+   "corner",
+   "door",
+   "gwin",
+   "slit",
+   "top",
+   "win"
+  ],
+  "castle": [
+   "castle_cone",
+   "castle_crenel",
+   "castle_drum",
+   "castle_gate",
+   "castle_wall",
+   "castle_wallwalk"
+  ],
+  "props": [
+   "car_hatch",
+   "car_sedan",
+   "lamp_cobra",
+   "lamp_lantern",
+   "lamp_ornate",
+   "lamp_simple",
+   "lamp_tall",
+   "roof_chimney",
+   "roof_chimney_stone",
+   "roof_dormer",
+   "roof_stair",
+   "roof_tank",
+   "roof_windtower",
+   "tree_birch",
+   "tree_broadleaf",
+   "tree_conifer",
+   "tree_desert",
+   "tree_palm",
+   "tree_plane"
+  ]
+ },
+ "meshes": {
+  "tropical__win__L0": [
+   "tropical_wall",
+   "glass",
+   "tropical_trim",
+   "tropical_accent"
+  ],
+  "tropical__gwin__L0": [
+   "tropical_wall",
+   "glass",
+   "tropical_trim",
+   "tropical_accent"
+  ],
+  "tropical__door__L0": [
+   "tropical_wall",
+   "tropical_accent",
+   "glass",
+   "tropical_trim",
+   "concrete"
+  ],
+  "tropical__top__L0": [
+   "tropical_wall",
+   "tropical_trim"
+  ],
+  "tropical__corner__L0": [
+   "tropical_wall"
+  ],
+  "tropical__verandah__L0": [
+   "wood_dark",
+   "tropical_trim",
+   "tropical_accent"
+  ],
+  "tropical__win__L1": [
+   "tropical_wall",
+   "glass",
+   "tropical_trim",
+   "tropical_accent"
+  ],
+  "tropical__gwin__L1": [
+   "tropical_wall",
+   "glass",
+   "tropical_trim",
+   "tropical_accent"
+  ],
+  "tropical__door__L1": [
+   "tropical_wall",
+   "tropical_accent",
+   "glass",
+   "concrete"
+  ],
+  "tropical__top__L1": [
+   "tropical_wall",
+   "tropical_trim"
+  ],
+  "tropical__corner__L1": [
+   "tropical_wall"
+  ],
+  "tropical__verandah__L1": [
+   "wood_dark",
+   "tropical_trim",
+   "tropical_accent"
+  ],
+  "adobe__win__L0": [
+   "adobe_wall",
+   "glass",
+   "adobe_accent",
+   "wood_dark"
+  ],
+  "adobe__gwin__L0": [
+   "adobe_wall",
+   "glass",
+   "adobe_accent",
+   "wood_dark"
+  ],
+  "adobe__door__L0": [
+   "adobe_wall",
+   "adobe_accent",
+   "wood_dark"
+  ],
+  "adobe__top__L0": [
+   "adobe_wall",
+   "wood_dark"
+  ],
+  "adobe__corner__L0": [
+   "adobe_wall"
+  ],
+  "adobe__portal__L0": [
+   "wood_dark",
+   "adobe_wall"
+  ],
+  "adobe__win__L1": [
+   "adobe_wall",
+   "glass",
+   "wood_dark"
+  ],
+  "adobe__gwin__L1": [
+   "adobe_wall",
+   "glass",
+   "wood_dark"
+  ],
+  "adobe__door__L1": [
+   "adobe_wall",
+   "adobe_accent",
+   "wood_dark"
+  ],
+  "adobe__top__L1": [
+   "adobe_wall",
+   "wood_dark"
+  ],
+  "adobe__corner__L1": [
+   "adobe_wall"
+  ],
+  "adobe__portal__L1": [
+   "wood_dark",
+   "adobe_wall"
+  ],
+  "chalet__win__L0": [
+   "chalet_wall",
+   "glass",
+   "chalet_trim",
+   "chalet_accent",
+   "wood_dark",
+   "leaves",
+   "flowers"
+  ],
+  "chalet__bal__L0": [
+   "chalet_wall",
+   "glass",
+   "chalet_trim",
+   "chalet_accent",
+   "wood_dark",
+   "leaves",
+   "flowers"
+  ],
+  "chalet__gwin__L0": [
+   "chalet_dress",
+   "glass",
+   "chalet_trim",
+   "chalet_accent"
+  ],
+  "chalet__door__L0": [
+   "chalet_dress",
+   "chalet_accent",
+   "wood_dark"
+  ],
+  "chalet__top__L0": [
+   "chalet_wall",
+   "wood_dark"
+  ],
+  "chalet__corner__L0": [
+   "wood_dark"
+  ],
+  "chalet__win__L1": [
+   "chalet_wall",
+   "glass",
+   "chalet_trim",
+   "chalet_accent",
+   "wood_dark"
+  ],
+  "chalet__bal__L1": [
+   "chalet_wall",
+   "glass",
+   "chalet_trim",
+   "chalet_accent",
+   "wood_dark"
+  ],
+  "chalet__gwin__L1": [
+   "chalet_dress",
+   "glass",
+   "chalet_trim",
+   "chalet_accent"
+  ],
+  "chalet__door__L1": [
+   "chalet_dress",
+   "chalet_accent",
+   "wood_dark"
+  ],
+  "chalet__top__L1": [
+   "chalet_wall"
+  ],
+  "chalet__corner__L1": [
+   "wood_dark"
+  ],
+  "nordic__win__L0": [
+   "nordic_wall",
+   "glass",
+   "nordic_trim"
+  ],
+  "nordic__gwin__L0": [
+   "nordic_wall",
+   "glass",
+   "nordic_trim"
+  ],
+  "nordic__door__L0": [
+   "nordic_wall",
+   "nordic_accent",
+   "nordic_trim",
+   "wood_dark",
+   "iron"
+  ],
+  "nordic__top__L0": [
+   "nordic_wall",
+   "nordic_trim"
+  ],
+  "nordic__corner__L0": [
+   "nordic_wall",
+   "nordic_trim"
+  ],
+  "nordic__win__L1": [
+   "nordic_wall",
+   "glass",
+   "nordic_trim"
+  ],
+  "nordic__gwin__L1": [
+   "nordic_wall",
+   "glass",
+   "nordic_trim"
+  ],
+  "nordic__door__L1": [
+   "nordic_wall",
+   "nordic_accent",
+   "nordic_trim",
+   "wood_dark",
+   "iron"
+  ],
+  "nordic__top__L1": [
+   "nordic_wall",
+   "nordic_trim"
+  ],
+  "nordic__corner__L1": [
+   "nordic_wall",
+   "nordic_trim"
+  ],
+  "stone__win__L0": [
+   "stone_wall",
+   "glass",
+   "stone_trim",
+   "stone_dress"
+  ],
+  "stone__gwin__L0": [
+   "stone_wall",
+   "glass",
+   "stone_trim",
+   "stone_dress"
+  ],
+  "stone__door__L0": [
+   "stone_wall",
+   "stone_accent",
+   "glass",
+   "stone_trim",
+   "stone_dress"
+  ],
+  "stone__top__L0": [
+   "stone_wall",
+   "stone_dress",
+   "iron"
+  ],
+  "stone__corner__L0": [
+   "stone_wall",
+   "stone_dress"
+  ],
+  "stone__win__L1": [
+   "stone_wall",
+   "glass",
+   "stone_dress"
+  ],
+  "stone__gwin__L1": [
+   "stone_wall",
+   "glass",
+   "stone_dress"
+  ],
+  "stone__door__L1": [
+   "stone_wall",
+   "stone_accent",
+   "glass",
+   "stone_dress"
+  ],
+  "stone__top__L1": [
+   "stone_wall",
+   "stone_dress",
+   "iron"
+  ],
+  "stone__corner__L1": [
+   "stone_wall"
+  ],
+  "indian__win__L0": [
+   "indian_wall",
+   "glass",
+   "alu",
+   "indian_trim",
+   "concrete"
+  ],
+  "indian__grille__L0": [
+   "indian_wall",
+   "glass",
+   "alu",
+   "indian_trim",
+   "concrete",
+   "iron"
+  ],
+  "indian__ac__L0": [
+   "indian_wall",
+   "glass",
+   "alu",
+   "indian_trim",
+   "concrete",
+   "ac_unit",
+   "recess"
+  ],
+  "indian__bal__L0": [
+   "indian_wall",
+   "glass",
+   "alu",
+   "concrete",
+   "iron"
+  ],
+  "indian__cage__L0": [
+   "indian_wall",
+   "glass",
+   "alu",
+   "concrete",
+   "iron"
+  ],
+  "indian__shop__L0": [
+   "indian_wall",
+   "concrete",
+   "glass",
+   "shutter_metal",
+   "alu",
+   "indian_sign"
+  ],
+  "indian__shop2__L0": [
+   "indian_wall",
+   "concrete",
+   "glass",
+   "shutter_metal",
+   "alu",
+   "indian_sign",
+   "indian_accent"
+  ],
+  "indian__door__L0": [
+   "indian_wall",
+   "glass",
+   "alu",
+   "concrete"
+  ],
+  "indian__gwin__L0": [
+   "indian_wall",
+   "glass",
+   "alu",
+   "indian_trim"
+  ],
+  "indian__top__L0": [
+   "indian_wall",
+   "concrete"
+  ],
+  "indian__corner__L0": [
+   "indian_wall"
+  ],
+  "indian__win__L1": [
+   "indian_wall",
+   "glass",
+   "indian_trim",
+   "concrete"
+  ],
+  "indian__grille__L1": [
+   "indian_wall",
+   "glass",
+   "indian_trim",
+   "concrete",
+   "iron"
+  ],
+  "indian__ac__L1": [
+   "indian_wall",
+   "glass",
+   "indian_trim",
+   "concrete",
+   "ac_unit"
+  ],
+  "indian__bal__L1": [
+   "indian_wall",
+   "glass",
+   "concrete",
+   "iron"
+  ],
+  "indian__cage__L1": [
+   "indian_wall",
+   "glass",
+   "concrete",
+   "iron"
+  ],
+  "indian__shop__L1": [
+   "indian_wall",
+   "concrete",
+   "glass",
+   "shutter_metal",
+   "alu",
+   "indian_sign"
+  ],
+  "indian__shop2__L1": [
+   "indian_wall",
+   "concrete",
+   "glass",
+   "shutter_metal",
+   "alu",
+   "indian_sign",
+   "indian_accent"
+  ],
+  "indian__door__L1": [
+   "indian_wall",
+   "glass",
+   "concrete"
+  ],
+  "indian__gwin__L1": [
+   "indian_wall",
+   "glass",
+   "indian_trim"
+  ],
+  "indian__top__L1": [
+   "indian_wall",
+   "concrete"
+  ],
+  "indian__corner__L1": [
+   "indian_wall"
+  ],
+  "brownstone__win__L0": [
+   "brownstone_wall",
+   "glass",
+   "sash_dark",
+   "brownstone_dress"
+  ],
+  "brownstone__gwin__L0": [
+   "brownstone_wall",
+   "glass",
+   "sash_dark",
+   "brownstone_dress"
+  ],
+  "brownstone__door__L0": [
+   "brownstone_wall",
+   "brownstone_accent",
+   "glass",
+   "brownstone_trim",
+   "brownstone_dress",
+   "iron"
+  ],
+  "brownstone__top__L0": [
+   "brownstone_wall",
+   "brownstone_dress",
+   "cornice_metal"
+  ],
+  "brownstone__corner__L0": [
+   "brownstone_wall"
+  ],
+  "brownstone__fire__L0": [
+   "iron"
+  ],
+  "brownstone__fire_b__L0": [
+   "iron"
+  ],
+  "brownstone__win__L1": [
+   "brownstone_wall",
+   "glass",
+   "brownstone_dress"
+  ],
+  "brownstone__gwin__L1": [
+   "brownstone_wall",
+   "glass",
+   "brownstone_dress"
+  ],
+  "brownstone__door__L1": [
+   "brownstone_wall",
+   "brownstone_accent",
+   "glass",
+   "brownstone_dress"
+  ],
+  "brownstone__top__L1": [
+   "brownstone_wall",
+   "brownstone_dress",
+   "cornice_metal"
+  ],
+  "brownstone__corner__L1": [
+   "brownstone_wall"
+  ],
+  "brownstone__fire__L1": [
+   "iron"
+  ],
+  "brownstone__fire_b__L1": [
+   "iron"
+  ],
+  "haussmann__win__L0": [
+   "haussmann_wall",
+   "glass",
+   "haussmann_trim",
+   "haussmann_dress",
+   "iron"
+  ],
+  "haussmann__bal__L0": [
+   "haussmann_wall",
+   "glass",
+   "haussmann_trim",
+   "haussmann_dress",
+   "iron"
+  ],
+  "haussmann__shop__L0": [
+   "haussmann_dress",
+   "recess",
+   "haussmann_accent",
+   "glass"
+  ],
+  "haussmann__shop2__L0": [
+   "haussmann_dress",
+   "recess",
+   "haussmann_accent",
+   "glass",
+   "awning_canvas"
+  ],
+  "haussmann__door__L0": [
+   "haussmann_dress",
+   "haussmann_accent",
+   "recess",
+   "wood_dark"
+  ],
+  "haussmann__top__L0": [
+   "haussmann_wall",
+   "haussmann_dress"
+  ],
+  "haussmann__corner__L0": [
+   "haussmann_wall"
+  ],
+  "haussmann__win__L1": [
+   "haussmann_wall",
+   "glass",
+   "haussmann_dress",
+   "iron"
+  ],
+  "haussmann__bal__L1": [
+   "haussmann_wall",
+   "glass",
+   "haussmann_dress",
+   "iron"
+  ],
+  "haussmann__shop__L1": [
+   "haussmann_dress",
+   "haussmann_accent",
+   "glass"
+  ],
+  "haussmann__shop2__L1": [
+   "haussmann_dress",
+   "haussmann_accent",
+   "glass",
+   "awning_canvas"
+  ],
+  "haussmann__door__L1": [
+   "haussmann_dress",
+   "haussmann_accent"
+  ],
+  "haussmann__top__L1": [
+   "haussmann_wall",
+   "haussmann_dress"
+  ],
+  "haussmann__corner__L1": [
+   "haussmann_wall"
+  ],
+  "deco__win__L0": [
+   "deco_wall",
+   "glass",
+   "deco_trim",
+   "deco_spandrel",
+   "deco_dress"
+  ],
+  "deco__shop__L0": [
+   "deco_dress",
+   "glass",
+   "deco_trim"
+  ],
+  "deco__door__L0": [
+   "deco_dress",
+   "glass",
+   "deco_trim",
+   "deco_spandrel"
+  ],
+  "deco__top__L0": [
+   "deco_wall",
+   "deco_dress"
+  ],
+  "deco__corner__L0": [
+   "deco_dress"
+  ],
+  "deco__win__L1": [
+   "deco_wall",
+   "glass",
+   "deco_spandrel",
+   "deco_dress"
+  ],
+  "deco__shop__L1": [
+   "deco_dress",
+   "glass"
+  ],
+  "deco__door__L1": [
+   "deco_dress",
+   "glass",
+   "deco_spandrel"
+  ],
+  "deco__top__L1": [
+   "deco_wall",
+   "deco_dress"
+  ],
+  "deco__corner__L1": [
+   "deco_dress"
+  ],
+  "arabic__win__L0": [
+   "arabic_wall",
+   "glass",
+   "arabic_accent",
+   "arabic_trim"
+  ],
+  "arabic__gwin__L0": [
+   "arabic_wall",
+   "glass",
+   "arabic_accent",
+   "arabic_trim"
+  ],
+  "arabic__bal__L0": [
+   "arabic_wall",
+   "glass",
+   "arabic_accent"
+  ],
+  "arabic__arch__L0": [
+   "arabic_wall",
+   "glass",
+   "concrete"
+  ],
+  "arabic__door__L0": [
+   "arabic_wall",
+   "arabic_accent"
+  ],
+  "arabic__top__L0": [
+   "arabic_wall",
+   "arabic_trim"
+  ],
+  "arabic__corner__L0": [
+   "arabic_wall"
+  ],
+  "arabic__win__L1": [
+   "arabic_wall",
+   "glass",
+   "arabic_accent",
+   "arabic_trim"
+  ],
+  "arabic__gwin__L1": [
+   "arabic_wall",
+   "glass",
+   "arabic_accent",
+   "arabic_trim"
+  ],
+  "arabic__bal__L1": [
+   "arabic_wall",
+   "glass",
+   "arabic_accent"
+  ],
+  "arabic__arch__L1": [
+   "arabic_wall",
+   "glass",
+   "concrete"
+  ],
+  "arabic__door__L1": [
+   "arabic_wall",
+   "arabic_accent"
+  ],
+  "arabic__top__L1": [
+   "arabic_wall",
+   "arabic_trim"
+  ],
+  "arabic__corner__L1": [
+   "arabic_wall"
+  ],
+  "keep__win__L0": [
+   "keep_wall",
+   "glass",
+   "iron"
+  ],
+  "keep__gwin__L0": [
+   "keep_wall",
+   "recess"
+  ],
+  "keep__slit__L0": [
+   "keep_wall",
+   "recess"
+  ],
+  "keep__door__L0": [
+   "keep_wall",
+   "keep_accent",
+   "iron"
+  ],
+  "keep__top__L0": [
+   "keep_wall"
+  ],
+  "keep__corner__L0": [
+   "keep_wall"
+  ],
+  "keep__win__L1": [
+   "keep_wall",
+   "glass"
+  ],
+  "keep__gwin__L1": [
+   "keep_wall",
+   "recess"
+  ],
+  "keep__slit__L1": [
+   "keep_wall",
+   "recess"
+  ],
+  "keep__door__L1": [
+   "keep_wall",
+   "keep_accent"
+  ],
+  "keep__top__L1": [
+   "keep_wall"
+  ],
+  "keep__corner__L1": [
+   "keep_wall"
+  ],
+  "castle__castle_wall__L0": [
+   "castle_stone"
+  ],
+  "castle__castle_wallwalk__L0": [
+   "castle_stone"
+  ],
+  "castle__castle_gate__L0": [
+   "castle_stone",
+   "iron",
+   "wood_dark"
+  ],
+  "castle__castle_drum__L0": [
+   "castle_stone",
+   "recess"
+  ],
+  "castle__castle_crenel__L0": [
+   "castle_stone"
+  ],
+  "castle__castle_cone__L0": [
+   "castle_slate",
+   "wood_dark",
+   "lead_cap"
+  ],
+  "castle__castle_wall__L1": [
+   "castle_stone"
+  ],
+  "castle__castle_wallwalk__L1": [
+   "castle_stone"
+  ],
+  "castle__castle_gate__L1": [
+   "castle_stone",
+   "iron",
+   "wood_dark"
+  ],
+  "castle__castle_drum__L1": [
+   "castle_stone"
+  ],
+  "castle__castle_crenel__L1": [
+   "castle_stone"
+  ],
+  "castle__castle_cone__L1": [
+   "castle_slate",
+   "wood_dark",
+   "lead_cap"
+  ],
+  "props__lamp_simple__L0": [
+   "steel_pole",
+   "lamp_glow"
+  ],
+  "props__lamp_tall__L0": [
+   "concrete",
+   "steel_pole",
+   "lamp_glow"
+  ],
+  "props__lamp_cobra__L0": [
+   "concrete",
+   "steel_pole",
+   "lamp_glow"
+  ],
+  "props__lamp_ornate__L0": [
+   "lamp_green",
+   "lamp_glow"
+  ],
+  "props__lamp_lantern__L0": [
+   "iron",
+   "lamp_glow"
+  ],
+  "props__tree_plane__L0": [
+   "bark",
+   "foliage"
+  ],
+  "props__tree_broadleaf__L0": [
+   "bark",
+   "foliage",
+   "foliage_dark"
+  ],
+  "props__tree_palm__L0": [
+   "palm_trunk",
+   "palm_frond",
+   "bark"
+  ],
+  "props__tree_conifer__L0": [
+   "bark",
+   "foliage_dark"
+  ],
+  "props__tree_birch__L0": [
+   "birch_bark",
+   "foliage"
+  ],
+  "props__tree_desert__L0": [
+   "bark",
+   "foliage_olive"
+  ],
+  "props__car_sedan__L0": [
+   "car_paint",
+   "glass",
+   "tyre",
+   "chrome",
+   "tail_light"
+  ],
+  "props__car_hatch__L0": [
+   "car_paint",
+   "glass",
+   "tyre",
+   "chrome",
+   "tail_light"
+  ],
+  "props__roof_tank__L0": [
+   "concrete",
+   "tank_black"
+  ],
+  "props__roof_chimney__L0": [
+   "chimney_brick",
+   "concrete",
+   "chimney_pot"
+  ],
+  "props__roof_chimney_stone__L0": [
+   "chimney_stone",
+   "concrete",
+   "chimney_pot"
+  ],
+  "props__roof_dormer__L0": [
+   "prop_plaster",
+   "glass",
+   "zinc"
+  ],
+  "props__roof_windtower__L0": [
+   "prop_plaster",
+   "recess"
+  ],
+  "props__roof_stair__L0": [
+   "prop_plaster",
+   "concrete",
+   "door_steel"
+  ]
+ }
+}

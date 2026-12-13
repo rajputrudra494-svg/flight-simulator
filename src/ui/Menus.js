@@ -25,7 +25,7 @@ const MAP_GRADIENTS = {
   alps: 'linear-gradient(135deg,#2c4a63,#8aa3b8 55%,#f2f5f8)',
   arctic: 'linear-gradient(135deg,#1c2f45,#6d8fae 50%,#f1c08a)',
   highlands: 'linear-gradient(135deg,#2e4a22,#7f9a45 50%,#f0a060)',
-  metro: 'linear-gradient(135deg,#1c2a3a,#4f6f8f 45%,#c9d6e0)',
+  metro: 'linear-gradient(135deg,#1a1f3d,#3d6a9a 45%,#f0b878)',
   desert: 'linear-gradient(135deg,#3a2414,#c27a3a 50%,#f4c46e)',
   harbour: 'linear-gradient(135deg,#10262e,#2f6b5a 45%,#9ec9c4)',
   rivergate: 'linear-gradient(135deg,#3b2a24,#a2563a 45%,#e6d2a8)',

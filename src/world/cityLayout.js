@@ -3,6 +3,9 @@
 // and an obstacle grid so aircraft, bullets and the camera collide with
 // buildings. Pure data (no three.js) so it also runs in Node tests.
 import { mulberry32 } from './noise.js';
+import { FLAVORS, PROFILES, ARCH, GROUND } from './architecture.js';
+
+const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 export const CELL = { NONE: 0, URBAN: 1, PARK: 2, PORT: 3 };
 
@@ -16,7 +19,12 @@ export class CityLayout {
     this.def = def;
     this.cell = def.cell || 120;
     this.street = def.street || 18;
-    const N = Math.ceil((def.radius * 2) / this.cell) + 4;
+    this.flavor = FLAVORS[def.style] || null;
+    this.plotWalls = [];
+    // the grid also covers outlying sites (a castle on a hill outside a town)
+    let reach = def.radius;
+    if (def.castle) reach = Math.max(reach, Math.hypot(def.castle.x - def.x, def.castle.z - def.z) + 260);
+    const N = Math.ceil((reach * 2) / this.cell) + 4;
     this.N = N;
     this.x0 = def.x - (N / 2) * this.cell;
     this.z0 = def.z - (N / 2) * this.cell;
@@ -33,6 +41,7 @@ export class CityLayout {
     this._cells();
     this._buildings();
     this._landmarks();
+    if (def.castle) this._castle(def.castle);
     if (def.bridge) this._bridge(def.bridge);
     this.arches = [];
     for (const b of def.bridges || []) this._archBridge(b);
@@ -168,11 +177,16 @@ export class CityLayout {
   _place(b) {
     const map = this.map;
     const hw = b.w / 2, hd = b.d / 2;
-    let y0 = Infinity;
-    for (const [dx, dz] of [[-hw, -hd], [hw, -hd], [-hw, hd], [hw, hd], [0, 0]]) y0 = Math.min(y0, map.base(b.x + dx, b.z + dz));
-    b.y0 = y0 - 1.2;
+    if (b.y0 === undefined) {
+      let y0 = Infinity;
+      for (const [dx, dz] of [[-hw, -hd], [hw, -hd], [-hw, hd], [hw, hd], [0, 0]]) y0 = Math.min(y0, map.base(b.x + dx, b.z + dz));
+      b.y0 = y0 - 1.2;
+    }
     const cap = this._approachCap(b.x, b.z);
-    if (b.h > cap) b.h = Math.max(6, cap);
+    if (b.h > cap) {
+      b.h = Math.max(6, cap);
+      if (b.arch) b.upper = Math.max(0, Math.floor((b.h - b.sink - b.gH - b.top) / b.prof.floorH));
+    }
     this.buildings.push(b);
     this._addObstacle(b.x - hw, b.x + hw, b.z - hd, b.z + hd, -1e4, b.y0 + b.h);
     return b;
@@ -202,7 +216,7 @@ export class CityLayout {
       void b2;
       return;
     }
-    const b = this._place({ x, z, w, d, h, style, shape, seed, lit, tint, roof: opts.roof && h < 30 ? 1 : 0 });
+    const b = this._place({ x, z, w, d, h, style, shape, seed, lit, tint, roof: opts.roof && h < 30 ? 'gable' : 0 });
     if (h > 120 && r() < 0.55) this.spires.push({ x, z, y: b.y0 + b.h, h: 10 + r() * 35 });
   }
 
@@ -223,11 +237,13 @@ export class CityLayout {
     const { N, def } = this;
     const r = this.rand;
     const inner = this.cell - this.street - 8;
+    // building line of the street-frontage blocks: the back of a 3.5 m sidewalk
+    const front = this.cell - this.street - 7;
     for (let j = 0; j < N; j++) {
       for (let i = 0; i < N; i++) {
         const k = j * N + i;
         const type = this.types[k];
-        if (!type || type === CELL.PARK) continue;
+        if (!type || type === CELL.PARK || type > 3) continue;
         const { x, z } = this.center(i, j);
         const dist = Math.hypot(x - def.x, z - def.z);
         if (type === CELL.PORT) {
@@ -237,10 +253,6 @@ export class CityLayout {
         const { peak, low } = this._height(x, z, dist);
         this.heightClass[k] = Math.min(255, Math.round(peak));
         const jitter = (s) => (r() - 0.5) * s;
-        if (def.style === 'euro' && peak <= 110) {
-          this._perimeterBlock(x, z, inner, low, peak);
-          continue;
-        }
         if (peak > 110) {
           // downtown: one or two towers, sometimes on a podium
           if (r() < 0.35) this._place({ x, z, w: inner, d: inner, h: 10 + r() * 12, style: STYLE.OFFICE, shape: SHAPE.BOX, seed: r(), lit: 0.6, tint: this._tint(STYLE.OFFICE) });
@@ -252,7 +264,17 @@ export class CityLayout {
             this._tower(x - inner * 0.26, z + jitter(10), s, s * (0.8 + r() * 0.4), peak * (0.35 + r() * 0.7), {});
             this._tower(x + inner * 0.26, z + jitter(10), s, s * (0.8 + r() * 0.4), peak * (0.35 + r() * 0.7), {});
           }
-        } else if (peak > 35) {
+          continue;
+        }
+        if (this.flavor) {
+          this._flavorBlock(x, z, front, peak, dist);
+          continue;
+        }
+        if (def.style === 'euro' && peak <= 110) {
+          this._perimeterBlock(x, z, inner, low, peak);
+          continue;
+        }
+        if (peak > 35) {
           // midtown: up to four mid-rise buildings
           for (let q = 0; q < 4; q++) {
             if (r() < 0.12) continue;
@@ -268,12 +290,187 @@ export class CityLayout {
               if (r() < 0.22) continue;
               const qx = x + (a - (n - 1) / 2) * inner / n, qz = z + (b - (n - 1) / 2) * inner / n;
               const s = (inner / n) * (0.5 + r() * 0.3);
-              this._tower(qx, qz, s, s * (0.8 + r() * 0.5), low * (0.45 + r() * 0.7), { style: STYLE.RESIDENTIAL, roof: r() < (def.pitched ?? 0.55) ? 1 : 0 });
+              this._tower(qx, qz, s, s * (0.8 + r() * 0.5), low * (0.45 + r() * 0.7), { style: STYLE.RESIDENTIAL, roof: r() < (def.pitched ?? 0.55) ? 'gable' : 0 });
             }
           }
         }
       }
     }
+  }
+
+  // ------------------------------------------------------------------
+  // Architectural blocks: plots along the street, storeys that follow the
+  // zone (not per-building dice), party walls between terraced houses.
+  // ------------------------------------------------------------------
+  _pick(list) {
+    return list[Math.floor(this.rand() * list.length) % list.length];
+  }
+
+  _flavorBlock(x, z, front, peak, dist) {
+    const f = this.flavor, r = this.rand;
+    // slow noise so neighbouring blocks share a height character
+    const nz = clamp01(0.5 + 0.5 * this.map.n2.noise(x / 900 + 11.3, z / 900 - 4.1));
+    const inCore = dist < this.def.radius * f.core;
+    if (peak > 35) {
+      const t = clamp01((peak - 35) / 75);
+      const fl = Math.round(f.midFloors[0] + (f.midFloors[1] - f.midFloors[0]) * (t * 0.7 + nz * 0.3));
+      if (f.midMode === 'slabs' && r() < 0.65) this._slabBlock(x, z, front, fl);
+      else this._frontage(x, z, front, fl, f.mid, true);
+      return;
+    }
+    const k = clamp01(nz * 0.7 + (inCore ? 0.35 : -0.1) + peak / 80);
+    const fl = Math.round(f.floors[0] + (f.floors[1] - f.floors[0]) * k);
+    if (f.attached || inCore) this._frontage(x, z, front, fl, f.low, false);
+    else this._detached(x, z, front, fl);
+  }
+
+  // a terraced street block: four rows of buildings around a courtyard
+  _frontage(x, z, front, floors, list, mid) {
+    const f = this.flavor, r = this.rand;
+    const uniform = this.def.style === 'euro';
+    const half = front / 2;
+    const D = Math.min(f.depth[0] + (f.depth[1] - f.depth[0]) * r(), half - 4);
+    const blockStyle = this._pick(list);
+    if (front < 2 * D + 8) {
+      this._archBuilding(x, z, front, front, floors, blockStyle, {});
+      return;
+    }
+    const sides = [
+      { cx: x, cz: z - half + D / 2, L: front, alongX: true, front: 8 },
+      { cx: x, cz: z + half - D / 2, L: front, alongX: true, front: 4 },
+      { cx: x - half + D / 2, cz: z, L: front - 2 * D, alongX: false, front: 2 },
+      { cx: x + half - D / 2, cz: z, L: front - 2 * D, alongX: false, front: 1 },
+    ];
+    for (const s of sides) {
+      const widths = [];
+      let rem = s.L;
+      while (rem > 0.5) {
+        let pw = f.plot[0] + (f.plot[1] - f.plot[0]) * r();
+        if (rem - pw < f.plot[0] * 0.7) pw = rem;
+        widths.push(pw);
+        rem -= pw;
+      }
+      // storeys and profile per plot, then runs of equal plots become one
+      // building that remembers its plot lines (drawn as downpipes and joints)
+      const plots = widths.map((pw, k) => {
+        const first = k === 0, last = k === widths.length - 1;
+        let fl = floors;
+        if (!uniform) fl += r() < f.vary * 0.6 ? -1 : r() < f.vary * 0.4 ? 1 : 0;
+        if (s.alongX && (first || last) && r() < (uniform ? 0.25 : 0.35)) fl += 1;
+        return { pw, fl: Math.max(1, fl), id: r() < 0.25 ? this._pick(list) : blockStyle };
+      });
+      let off = -s.L / 2;
+      for (let k = 0; k < plots.length;) {
+        let e = k + 1;
+        while (e < plots.length && plots[e].fl === plots[k].fl && plots[e].id === plots[k].id && e - k < 6) e++;
+        let len = 0;
+        const splits = [];
+        for (let q = k; q < e; q++) {
+          if (q > k) splits.push(len);
+          len += plots[q].pw;
+        }
+        const c = off + len / 2;
+        // party walls: faces against a neighbour (bits: 1 +x, 2 -x, 4 +z, 8 -z)
+        let party = 0;
+        if (s.alongX) {
+          if (k > 0) party |= 2;
+          if (e < plots.length) party |= 1;
+        } else party |= 4 | 8;
+        const b = this._archBuilding(s.alongX ? s.cx + c : s.cx, s.alongX ? s.cz : s.cz + c, s.alongX ? len : D, s.alongX ? D : len, plots[k].fl, plots[k].id, { party, mid });
+        if (b && splits.length) b.splits = splits.map((v) => v - len / 2);
+        if (b) b.front = s.front;
+        off += len;
+        k = e;
+      }
+    }
+  }
+
+  // detached houses on their own plots, set back from the street
+  _detached(x, z, front, floors) {
+    const f = this.flavor, r = this.rand;
+    const half = front / 2;
+    const pd = Math.min(half - 1, f.house[1] + 9);
+    const rows = [
+      { alongX: true, sgn: -1, L: front }, { alongX: true, sgn: 1, L: front },
+      { alongX: false, sgn: -1, L: front - 2 * pd }, { alongX: false, sgn: 1, L: front - 2 * pd },
+    ];
+    for (const row of rows) {
+      if (row.L < f.plot[0]) continue;
+      const n = Math.max(1, Math.floor(row.L / (f.plot[0] + (f.plot[1] - f.plot[0]) * 0.5)));
+      const pw = row.L / n;
+      for (let k = 0; k < n; k++) {
+        if (r() < 0.12) continue;
+        const along = -row.L / 2 + pw * (k + 0.5);
+        const hw = Math.min(pw - 3, f.house[0] + (f.house[1] - f.house[0]) * r());
+        const hd = Math.min(pd - 4, f.house[0] + (f.house[1] - f.house[0]) * r());
+        if (hw < 5 || hd < 5) continue;
+        const sb = 2 + r() * 3;
+        const depthC = half - sb - hd / 2;
+        const bx = row.alongX ? x + along : x + row.sgn * depthC;
+        const bz = row.alongX ? z + row.sgn * depthC : z + along;
+        let fl = Math.max(1, Math.min(f.floors[1], floors + (r() < 0.3 ? -1 : r() > 0.8 ? 1 : 0)));
+        const id = this._pick(f.low);
+        const b = this._archBuilding(bx, bz, row.alongX ? hw : hd, row.alongX ? hd : hw, fl, id, {});
+        if (b) b.front = row.alongX ? (row.sgn < 0 ? 8 : 4) : (row.sgn < 0 ? 2 : 1);
+        if (f.walls) {
+          // plot boundary wall
+          const px = row.alongX ? x + along : x + row.sgn * (half - pd / 2);
+          const pz = row.alongX ? z + row.sgn * (half - pd / 2) : z + along;
+          const ew = row.alongX ? pw - 0.6 : pd, ed = row.alongX ? pd : pw - 0.6;
+          this.plotWalls.push([px - ew / 2, pz - ed / 2, px + ew / 2, pz + ed / 2]);
+        }
+        // stepped adobe: a smaller room block on the roof, set back from the street
+        if (b && f.stepped && fl < 3 && r() < f.stepped) {
+          const p = PROFILES[id];
+          const sw = b.w * (0.45 + r() * 0.2), sd = b.d * (0.45 + r() * 0.2);
+          const ox = row.alongX ? (r() - 0.5) * (b.w - sw) : -row.sgn * (b.w - sw) / 2;
+          const oz = row.alongX ? -row.sgn * (b.d - sd) / 2 : (r() - 0.5) * (b.d - sd);
+          this._archBuilding(b.x + ox, b.z + oz, sw, sd, 1, id, { y0: b.y0 + b.h - b.top, sink: 0, groundH: p.floorH, ground: GROUND.NONE });
+        }
+      }
+    }
+  }
+
+  // residential towers ("housing societies") inside a walled compound
+  _slabBlock(x, z, front, floors) {
+    const f = this.flavor, r = this.rand;
+    const half = front / 2;
+    this.plotWalls.push([x - half, z - half, x + half, z + half]);
+    const spots = front > 70 ? [[-1, -1], [1, -1], [-1, 1], [1, 1]] : [[-1, 0], [1, 0]];
+    for (const [a, b] of spots) {
+      if (spots.length > 2 && r() < 0.25) continue;
+      const w = 15 + r() * 7, d = 11 + r() * 5;
+      const along = r() < 0.5;
+      const bx = x + a * front * (spots.length > 2 ? 0.24 : 0.25), bz = z + b * front * 0.24;
+      const fl = Math.max(6, floors + Math.round((r() - 0.5) * 6));
+      this._archBuilding(bx, bz, along ? w : d, along ? d : w, fl, this._pick(f.mid || f.low), { ground: GROUND.DOORS, groundH: 3.4, mid: true });
+    }
+  }
+
+  // one building of a profile: storeys snapped so painted windows, modelled
+  // sills and the roof line agree
+  _archBuilding(x, z, w, d, floors, id, extra) {
+    const r = this.rand;
+    if (id === STYLE.EURO) {
+      const h = 1.2 + 4.2 + floors * 3.5;
+      return this._place({ x, z, w, d, h, style: STYLE.EURO, shape: SHAPE.BOX, seed: r(), lit: 0.45 + r() * 0.3, tint: this._tint(STYLE.EURO), roof: 'gable', party: extra.party || 0 });
+    }
+    const p = PROFILES[id];
+    const gH = extra.groundH ?? p.groundH;
+    const pitched = p.roof !== 'flat' && !extra.flat;
+    const top = pitched ? 0.5 : (p.parapet ?? 0.5) + 0.4;
+    const sink = extra.sink ?? 1.2;
+    const upper = Math.max(0, floors - 1);
+    const h = sink + gH + upper * p.floorH + top;
+    if (extra.castle) extra.ground = extra.ground ?? GROUND.NONE;
+    const pick = (a) => a[Math.floor(r() * a.length) % a.length];
+    const b = {
+      x, z, w, d, h, style: id, shape: SHAPE.BOX, seed: r(), lit: 0.3 + r() * 0.4,
+      tint: pick(p.walls), trim: p.trim, roof: pitched ? p.roof : 0, roofCol: p.roofCols ? pick(p.roofCols) : null,
+      party: extra.party || 0, upper, gH, gType: extra.ground ?? p.ground, sink, top, prof: p, arch: true, mid: !!extra.mid,
+    };
+    if (extra.y0 !== undefined) b.y0 = extra.y0;
+    return this._place(b);
   }
 
   // European city block: buildings around a courtyard, 5-8 storeys, pitched
@@ -296,7 +493,7 @@ export class CityLayout {
         const off = -L / 2 + seg * (i + 0.5);
         const h = base * (0.85 + r() * 0.3) + (r() < 0.06 ? 10 : 0);
         const tint = this._tint(STYLE.EURO);
-        this._place({ x: along ? bx + off : bx, z: along ? bz : bz + off, w: along ? seg - 0.6 : w, d: along ? d : seg - 0.6, h, style: STYLE.EURO, shape: SHAPE.BOX, seed: r(), lit: 0.45 + r() * 0.3, tint, roof: 1 });
+        this._place({ x: along ? bx + off : bx, z: along ? bz : bz + off, w: along ? seg - 0.6 : w, d: along ? d : seg - 0.6, h, style: STYLE.EURO, shape: SHAPE.BOX, seed: r(), lit: 0.45 + r() * 0.3, tint, roof: 'gable' });
       }
     }
   }
@@ -343,9 +540,98 @@ export class CityLayout {
       } else if (lm.type === 'dome') {
         this._addObstacle(lm.x - lm.r, lm.x + lm.r, lm.z - lm.r, lm.z + lm.r, -1e4, y0 + lm.h * 0.55);
         this._addObstacle(lm.x - lm.r * 0.7, lm.x + lm.r * 0.7, lm.z - lm.r * 0.7, lm.z + lm.r * 0.7, -1e4, y0 + lm.h);
+      } else if (lm.type === 'church') {
+        // nave with a steep roof and a west tower carrying a spire
+        const id = lm.style ?? ARCH.STONE;
+        const ax = lm.axis === 'x';
+        const nw = 12, nl = 26;
+        this._archBuilding(lm.x, lm.z, ax ? nl : nw, ax ? nw : nl, 1, id, { groundH: 9, ground: GROUND.NONE, church: true });
+        const tx = ax ? lm.x - nl / 2 - 3.6 : lm.x, tz = ax ? lm.z : lm.z - nl / 2 - 3.6;
+        const t = this._archBuilding(tx, tz, 7.2, 7.2, 1, id, { groundH: lm.h ?? 22, ground: GROUND.NONE, flat: true });
+        this.spires.push({ x: tx, z: tz, y: t.y0 + t.h, h: lm.spire ?? 18, r: 3.7, kind: lm.spireKind || 'spire' });
       } else if (lm.type === 'twin') {
         for (const s of [-1, 1]) this._addObstacle(lm.x + s * 40 - 22, lm.x + s * 40 + 22, lm.z - 22, lm.z + 22, -1e4, y0 + lm.h);
         this._addObstacle(lm.x - 20, lm.x + 20, lm.z - 5, lm.z + 5, y0 + lm.h * 0.4, y0 + lm.h * 0.43);
+      }
+    }
+  }
+
+  // A castle on a hilltop: an irregular curtain wall following the summit,
+  // drum towers at its corners, a gatehouse facing the town, a keep with
+  // corner turrets, a great hall and a chapel in the bailey.
+  _castle(c) {
+    const map = this.map;
+    const r = mulberry32((c.seed || 1307) >>> 0);
+    const cx = c.x, cz = c.z;
+    const summit = map.base(cx, cz);
+    const R = c.r || 70;
+    const nV = 9;
+    const verts = [];
+    for (let k = 0; k < nV; k++) {
+      const a = (k / nV) * Math.PI * 2 + 0.3;
+      const rad = R * (0.82 + 0.32 * r());
+      verts.push({ x: cx + Math.cos(a) * rad, z: cz + Math.sin(a) * rad });
+    }
+    const wallTop = summit + 11;
+    const castle = { x: cx, z: cz, summit, wallTop, verts, segs: [], towers: [], gate: null, keep: null };
+    // gate on the side facing the town
+    let gi = 0, gd = Infinity;
+    for (let k = 0; k < nV; k++) {
+      const a = verts[k], b = verts[(k + 1) % nV];
+      const d = Math.hypot((a.x + b.x) / 2 - this.def.x, (a.z + b.z) / 2 - this.def.z);
+      if (d < gd) { gd = d; gi = k; }
+    }
+    for (let k = 0; k < nV; k++) {
+      const a = verts[k], b = verts[(k + 1) % nV];
+      const L = Math.hypot(b.x - a.x, b.z - a.z);
+      const n = Math.max(1, Math.ceil(L / 6));
+      for (let s = 0; s < n; s++) {
+        const t0 = s / n, t1 = (s + 1) / n;
+        const x0 = a.x + (b.x - a.x) * t0, z0 = a.z + (b.z - a.z) * t0;
+        const x1 = a.x + (b.x - a.x) * t1, z1 = a.z + (b.z - a.z) * t1;
+        const base = Math.min(map.base(x0, z0), map.base(x1, z1), map.base((x0 + x1) / 2, (z0 + z1) / 2)) - 2.5;
+        const gate = k === gi && Math.abs((t0 + t1) / 2 - 0.5) < 0.5 / n + 0.01;
+        castle.segs.push({ x0, z0, x1, z1, base, gate });
+        this._addObstacle(Math.min(x0, x1) - 1.8, Math.max(x0, x1) + 1.8, Math.min(z0, z1) - 1.8, Math.max(z0, z1) + 1.8, -1e4, wallTop + 1.3);
+      }
+      const tr = 5 + r() * 1.5;
+      const top = wallTop + 5 + r() * 3.5;
+      const cone = k % 3 !== 1;
+      castle.towers.push({ x: a.x, z: a.z, r: tr, y0: map.base(a.x, a.z) - 3, top, roof: cone ? 'cone' : 'crenel' });
+      this._addObstacle(a.x - tr, a.x + tr, a.z - tr, a.z + tr, -1e4, top + (cone ? tr * 1.7 : 1.4));
+    }
+    // gatehouse: two drum towers either side of the gate
+    {
+      const a = verts[gi], b = verts[(gi + 1) % nV];
+      const L = Math.hypot(b.x - a.x, b.z - a.z);
+      const ux = (b.x - a.x) / L, uz = (b.z - a.z) / L;
+      const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2;
+      castle.gate = { x: mx, z: mz, ux, uz };
+      for (const s of [-1, 1]) {
+        const x = mx + ux * s * 6.5, z = mz + uz * s * 6.5;
+        castle.towers.push({ x, z, r: 4.6, y0: map.base(x, z) - 3, top: wallTop + 6, roof: 'crenel' });
+        this._addObstacle(x - 4.6, x + 4.6, z - 4.6, z + 4.6, -1e4, wallTop + 7.4);
+      }
+    }
+    // keep on the far side of the bailey from the gate, hall and chapel beside it
+    const gx = castle.gate.x - cx, gz = castle.gate.z - cz;
+    const gl = Math.hypot(gx, gz) || 1;
+    const kx = cx - (gx / gl) * R * 0.32, kz = cz - (gz / gl) * R * 0.32;
+    const keep = this._archBuilding(kx, kz, 21, 17, 5, ARCH.KEEP, { castle: true });
+    castle.keep = { x: kx, z: kz, w: 21, d: 17, y0: keep.y0, top: keep.y0 + keep.h };
+    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const x = kx + sx * 10.5, z = kz + sz * 8.5;
+      castle.towers.push({ x, z, r: 2.4, y0: castle.keep.top - 7, top: castle.keep.top + 3.5, roof: 'cone', turret: true });
+    }
+    const side = Math.abs(gx) > Math.abs(gz);
+    this._archBuilding(kx + (side ? 0 : 26), kz + (side ? 24 : 0), side ? 26 : 11, side ? 11 : 26, 2, ARCH.STONE, { ground: GROUND.NONE, groundH: 5, castle: true });
+    this._archBuilding(kx - (side ? 0 : 22), kz - (side ? 21 : 0), side ? 14 : 8, side ? 8 : 14, 1, ARCH.STONE, { ground: GROUND.NONE, groundH: 7.5, church: true, castle: true });
+    this.castle = castle;
+    // the hilltop inside the walls is lawn, not streets
+    for (let j = 0; j < this.N; j++) {
+      for (let i = 0; i < this.N; i++) {
+        const p = this.center(i, j);
+        if (Math.hypot(p.x - cx, p.z - cz) < R * 1.25) this.types[j * this.N + i] = 5;
       }
     }
   }

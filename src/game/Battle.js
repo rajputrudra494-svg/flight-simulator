@@ -34,6 +34,8 @@ export class Battle {
     this.wreckage = new Wreckage(this, this.quality);
     this.listeners = {};
     this.player = null;
+    // departure phase: the player takes off while the enemy waits in the operations area
+    this.hold = false;
     const sunLight = world.sunColor.clone().multiplyScalar(0.65).add(world.skyAmbient.clone().multiplyScalar(0.45));
     this.effects.particles.setLighting(sunLight);
     this.trails.setLighting(sunLight);
@@ -165,8 +167,9 @@ export class Battle {
       this.player.incoming = this.weapons.threatsTo(this.player).length;
       this.player.lockedBy = 0;
     }
-    for (const g of this.ground) g.update(dt, this);
+    if (!this.hold) for (const g of this.ground) g.update(dt, this);
     for (const ac of this.aircraft) {
+      if (this.hold && !ac.isPlayer && ac.team !== 'civil') continue;
       if (ac.ai) ac.ai.update(dt, this);
       ac.update(dt, this);
     }

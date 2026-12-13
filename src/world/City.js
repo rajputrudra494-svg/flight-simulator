@@ -8,6 +8,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { STYLE, SHAPE } from './cityLayout.js';
 import { getGlowTexture } from '../aircraft/jetTextures.js';
 import { mulberry32 } from './noise.js';
+import { archFacadeGLSL } from './facadeArch.js';
+import { RoofBuilder } from './roofs.js';
+import { BuildingDetail, CastleRenderer } from './KitDetail.js';
 
 const facadeCommon = /* glsl */ `
   uniform float uNight;
@@ -27,7 +30,9 @@ const facadeCommon = /* glsl */ `
   float winMask( float x, float a, float b, float w ) {
     return smoothstep( a - w, a + w, x ) * ( 1.0 - smoothstep( b - w, b + w, x ) );
   }
+  #include <archFacade>
   void facade( vec3 tint ) {
+    if ( vInfo.x > 6.5 ) { archFacade( tint ); return; }
     float style = vInfo.x, seed = vInfo.y, lit = vInfo.z, shape = vInfo.w;
     vec3 n = normalize( vBNrm );
     float H = vBScale.y;
@@ -154,6 +159,12 @@ function createFacadeMaterial(uniforms) {
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
         attribute vec4 aInfo;
+        attribute vec4 aProf;
+        attribute vec4 aProf2;
+        attribute vec4 aTrim;
+        varying vec4 vProf;
+        varying vec4 vProf2;
+        varying vec4 vTrim;
         varying vec3 vBPos;
         varying vec3 vBNrm;
         varying vec4 vInfo;
@@ -163,15 +174,18 @@ function createFacadeMaterial(uniforms) {
         vBPos = position * bScale;
         vBNrm = normal;
         vInfo = aInfo;
+        vProf = aProf;
+        vProf2 = aProf2;
+        vTrim = aTrim;
         vBScale = bScale;`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + facadeCommon)
+      .replace('#include <common>', '#include <common>\n' + facadeCommon.replace('#include <archFacade>', archFacadeGLSL))
       .replace('#include <color_fragment>', '#include <color_fragment>\nfacade( vColor );\ndiffuseColor.rgb = gAlbedo;')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gMetal;')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += gEmit;');
   };
-  mat.customProgramCacheKey = () => 'facade-v2';
+  mat.customProgramCacheKey = () => 'facade-v3';
   return mat;
 }
 
@@ -255,7 +269,8 @@ export class CityRenderer {
     // spires and antennas
     const spireMat = new THREE.MeshStandardMaterial({ color: 0xb8bdc2, roughness: 0.3, metalness: 0.9 });
     this.materials.push(spireMat);
-    const spires = [...layout.spires.map((s) => ({ ...s, r: 1.4 })), ...extraSpires];
+    const spires = [...layout.spires.filter((s) => s.h > 0 && s.kind !== 'onion').map((s) => ({ ...s, r: s.r ?? 1.4 })), ...extraSpires];
+    this._onions(layout.spires.filter((s) => s.kind === 'onion'), shadows);
     if (spires.length) {
       const cone = new THREE.ConeGeometry(1, 1, 8);
       cone.translate(0, 0.5, 0);
@@ -282,6 +297,11 @@ export class CityRenderer {
     this.aviation.frustumCulled = false;
     this.group.add(this.aviation);
 
+    this.detail = new BuildingDetail(layout, quality, this.group, this.uniforms.uNight);
+    if (layout.castle) {
+      this.castle = new CastleRenderer(layout.castle, quality, this.uniforms.uNight);
+      this.group.add(this.castle.group);
+    }
     this._containers(layout, shadows);
     this._cranes(layout);
     this._landmarks(layout, shadows);
@@ -298,6 +318,9 @@ export class CityRenderer {
     const col = new THREE.Color();
     const geo = prism(shape);
     const info = new Float32Array(arr.length * 4);
+    const prof = new Float32Array(arr.length * 4);
+    const prof2 = new Float32Array(arr.length * 4);
+    const trim = new Float32Array(arr.length * 4);
     const mesh = new THREE.InstancedMesh(geo, this.facade, arr.length);
     arr.forEach((b, i) => {
       pos.set(b.x, b.y0, b.z);
@@ -307,10 +330,20 @@ export class CityRenderer {
       col.setRGB(b.tint[0], b.tint[1], b.tint[2]);
       mesh.setColorAt(i, col);
       info.set([b.style, b.seed, b.lit, shape], i * 4);
+      if (b.arch) {
+        const p = b.prof;
+        prof.set([p.floorH, p.colW, p.winW, p.winH], i * 4);
+        prof2.set([p.winB, b.gH, p.wall + b.gType * 16 + (b.party || 0) * 64, b.sink], i * 4);
+        trim.set([b.trim[0], b.trim[1], b.trim[2], b.upper], i * 4);
+      }
     });
     geo.setAttribute('aInfo', new THREE.InstancedBufferAttribute(info, 4));
-    // a city's worth of shadow casters would swamp the small sun shadow map
-    mesh.castShadow = false;
+    geo.setAttribute('aProf', new THREE.InstancedBufferAttribute(prof, 4));
+    geo.setAttribute('aProf2', new THREE.InstancedBufferAttribute(prof2, 4));
+    geo.setAttribute('aTrim', new THREE.InstancedBufferAttribute(trim, 4));
+    // the sun shadow map only covers the area round the player, so the
+    // low-rise tiles can cast: buildings shade the streets at street level
+    mesh.castShadow = !!receive;
     mesh.receiveShadow = receive;
     mesh.computeBoundingSphere();
     this.group.add(mesh);
@@ -562,7 +595,7 @@ export class CityRenderer {
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.anisotropy = 4;
     this.roofTex = tex;
-    this.roofMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.82, metalness: 0.02 });
+    this.roofMat = new THREE.MeshStandardMaterial({ map: tex, vertexColors: true, roughness: 0.82, metalness: 0.02 });
     this.unitMat = new THREE.MeshStandardMaterial({ color: 0xbfc2c4, roughness: 0.55, metalness: 0.45 });
     this.materials.push(this.roofMat, this.unitMat);
     // gable prism: base 1 x 1 at y = 0, ridge along z at y = 1
@@ -584,39 +617,40 @@ export class CityRenderer {
     this.gableGeo = g;
   }
 
-  // pitched tile or slate roofs on the low-rise houses that want one
+  // pitched roofs (gable, hip, mansard, chalet, steep) merged per tile
   _roofs(list, shadows) {
-    const roofs = list.filter((b) => b.roof);
-    if (!roofs.length) return null;
-    const mesh = new THREE.InstancedMesh(this.gableGeo, this.roofMat, roofs.length);
-    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3();
-    const col = new THREE.Color();
-    const up = new THREE.Vector3(0, 1, 0);
-    roofs.forEach((b, i) => {
-      const alongX = b.w > b.d;
-      q.setFromAxisAngle(up, alongX ? Math.PI / 2 : 0);
-      const span = alongX ? b.d : b.w, len = alongX ? b.w : b.d;
-      const rh = THREE.MathUtils.clamp(span * 0.38, 2.2, 7.5);
-      m4.compose(p.set(b.x, b.y0 + b.h, b.z), q, s.set(span + 0.6, rh, len + 0.4));
-      mesh.setMatrixAt(i, m4);
-      const k = (b.seed * 97.3) % 1;
-      // terracotta, weathered clay, slate grey, dark zinc
-      if (k < 0.45) col.setRGB(0.55 + k * 0.2, 0.25 + k * 0.1, 0.15);
-      else if (k < 0.65) col.setRGB(0.48, 0.32, 0.24);
-      else if (k < 0.88) col.setRGB(0.27, 0.29, 0.32);
-      else col.setRGB(0.4, 0.43, 0.45);
-      mesh.setColorAt(i, col);
-    });
-    mesh.castShadow = false;
+    const rb = new RoofBuilder();
+    for (const b of list) if (b.roof) rb.add(b);
+    const geo = rb.build();
+    if (!geo) return null;
+    const mesh = new THREE.Mesh(geo, this.roofMat);
+    mesh.castShadow = shadows;
     mesh.receiveShadow = shadows;
-    mesh.computeBoundingSphere();
     this.group.add(mesh);
     return mesh;
   }
 
+  // onion domes (alpine church towers): a bulb on a drum with a small spire
+  _onions(list, shadows) {
+    if (!list.length) return;
+    const pts = [];
+    const prof = [[0, 0], [0.62, 0], [0.62, 0.18], [0.5, 0.22], [0.78, 0.42], [0.82, 0.52], [0.68, 0.68], [0.32, 0.82], [0.12, 0.9], [0.1, 1.0], [0.04, 1.25], [0, 1.4]];
+    for (const [x, y] of prof) pts.push(new THREE.Vector2(x, y));
+    const geo = new THREE.LatheGeometry(pts, 16);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x4c6e5a, roughness: 0.55, metalness: 0.4 });
+    this.materials.push(mat);
+    for (const s of list) {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(s.x, s.y, s.z);
+      m.scale.set(s.r, s.h / 1.4, s.r);
+      m.castShadow = shadows;
+      this.group.add(m);
+    }
+  }
+
   // air-handling units, lift rooms and water tanks on flat roofs
   _roofUnits(list) {
-    const flat = list.filter((b) => !b.roof && b.h > 12 && b.w > 14 && b.d > 14 && (b.shape || 0) === SHAPE.BOX && b.style !== STYLE.WAREHOUSE);
+    const flat = list.filter((b) => !b.roof && !b.arch && b.h > 12 && b.w > 14 && b.d > 14 && (b.shape || 0) === SHAPE.BOX && b.style !== STYLE.WAREHOUSE);
     if (!flat.length) return null;
     const boxes = [];
     for (const b of flat) {
@@ -831,6 +865,8 @@ export class CityRenderer {
         for (const m of t.extra) m.visible = vis && Math.hypot(t.cx - cx, t.cz - cz) < dd * 0.8 + 900;
       }
       if (this.containerMesh) this.containerMesh.visible = Math.hypot(this.portX - cx, this.portZ - cz) < dd + 3000;
+      this.detail.update(camera);
+      this.castle?.update(camera);
     }
     // obstruction lights flash; brighter at night
     const on = this.time % 1.5 < 0.75;
@@ -838,6 +874,8 @@ export class CityRenderer {
   }
 
   dispose() {
+    this.detail?.dispose();
+    this.castle?.dispose();
     this.scene.remove(this.group);
     this.group.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
     for (const m of this.materials) m.dispose();

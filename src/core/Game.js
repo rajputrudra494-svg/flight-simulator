@@ -288,6 +288,10 @@ export class Game {
     this._setLoading(true, 'Building atmosphere…', 0.35);
     await nextFrame();
     world.build();
+    if (world.ready) {
+      this._setLoading(true, 'Loading city…', 0.55);
+      await world.ready;
+    }
     this.world = world;
     this._applyBrightness();
     this.camera.far = this.quality.viewDistance * 1.6;
@@ -445,6 +449,7 @@ export class Game {
     this.radio.reset();
     this._closeAtcMenu();
     this._endPrologue();
+    this.departure = null;
     if (this.atc) { this.atc.dispose(); this.atc = null; }
     const world = await this._buildWorld(def.map, def.time || 'default', 1);
     this._setLoading(true, 'Deploying forces…', 0.6);
@@ -498,15 +503,68 @@ export class Game {
   }
 
   // the story hands the aircraft over (on the runway, or in the air)
+  // The story always ends lined up on the runway: the player flies the
+  // take-off. Missions that start in the air then get a departure phase.
   finishIntro(prologue) {
     if (this.prologue !== prologue) return;
-    const runway = !!prologue.start.runway;
+    const airStart = !prologue.start.runway;
     prologue.dispose();
     this.prologue = null;
     this.clock.getDelta();
-    this._beginPlay(true, runway);
+    if (airStart && !this.currentMission.free) {
+      this.departure = { start: prologue.start, airborne: 0, transit: -1, placed: false };
+      this.battle.hold = true;
+    }
+    this._beginPlay(true, true);
     this.hud.showCenter('YOU HAVE CONTROL', 2.5);
-    if (runway) this.hud.showFlash('FULL THRUST FOR TAKE-OFF', 3);
+    this.hud.showFlash(this.departure ? 'TAKE OFF AND CLIMB OUT TO THE OPERATIONS AREA' : 'FULL THRUST FOR TAKE-OFF', 4);
+  }
+
+  // Departure: the enemy waits (Battle.hold) and the mission clock stands
+  // still until the player is airborne and climbing; then a short transit
+  // cut puts the jet at the mission's own start point.
+  _updateDeparture(dt, p) {
+    const d = this.departure;
+    if (!p || !p.alive || p.dying) {
+      // a crash on the runway ends the departure; the mission handles it
+      this.departure = null;
+      this.battle.hold = false;
+      return;
+    }
+    if (d.transit < 0) {
+      const agl = p.position.y - this.world.map.surfaceAt(p.position.x, p.position.z);
+      if (!p.fm.onGround) d.airborne += dt;
+      if ((d.airborne > 6 && agl > 250 && p.velocity.y > 0) || d.airborne > 35) {
+        d.transit = 0;
+        this.hud.showCenter('TRANSIT TO THE OPERATIONS AREA', 2.2);
+      }
+      return;
+    }
+    d.transit += dt;
+    if (d.transit > 0.9 && !d.placed) {
+      d.placed = true;
+      const st = d.start;
+      p.controls.gear = false;
+      p.fm.gearDown = false;
+      p.model.gearDeploy = 0;
+      p.controls.throttle = Math.max(st.throttle, 0.8);
+      p.place(st.pos, st.heading, Math.max(st.speed, 200));
+      p.fm.throttle = p.controls.throttle;
+      if (this.touch.visible) this.touch.setThrottle(p.controls.throttle);
+      this.mission.prevPos.copy(p.position);
+      this.mission.wasAirborne = true;
+      this.rig.setTarget(p);
+      this.world.warmup(this.camera);
+      this.clock.getDelta();
+      this.hud.showCenter(this.currentMission.def.name.toUpperCase(), 3);
+    }
+    if (d.transit > 2.4) {
+      this.departure = null;
+      this.battle.hold = false;
+      this.atc?.missionStart?.();
+      for (const text of this.mission.pendingRadio) this.atc.missionRadio(text);
+      this.mission.pendingRadio.length = 0;
+    }
   }
 
   _beginPlay(afterStory, runway = false) {
@@ -529,8 +587,11 @@ export class Game {
     this.state = 'playing';
     if (!afterStory) this.hud.showCenter(free ? 'FREE FLIGHT' : def.name.toUpperCase(), 3);
     this.atc.start({ story: afterStory, runway });
-    for (const text of mission.pendingRadio) this.atc.missionRadio(text);
-    mission.pendingRadio.length = 0;
+    // story lines wait for the operations area when there is a departure first
+    if (!this.departure) {
+      for (const text of mission.pendingRadio) this.atc.missionRadio(text);
+      mission.pendingRadio.length = 0;
+    }
   }
 
   // Flight-model events (touchdown, reversers, chute, autobrake...) for the HUD and ATC
@@ -690,6 +751,7 @@ export class Game {
     this.audio.silence();
     this.radio.reset();
     this._endPrologue();
+    this.departure = null;
     if (this.atc) { this.atc.dispose(); this.atc = null; }
     this.hud.clear();
     await this._loadMenuWorld();
@@ -821,12 +883,15 @@ export class Game {
       this.hud.modeText = this.rig.setMode(this.rig.mode === 'padlock' ? 'chase' : 'padlock');
       this.hud.modeTimer = 1.5;
     }
-    this.targeting.update(dt);
+    // nothing to lock on the departure: the enemy is still in the operations area
+    if (this.departure) this.targeting.target = null;
+    else this.targeting.update(dt);
     if (this.targeting.newLock) this.audio.click();
     this.rig.lookTarget = this.targeting.target;
 
     battle.update(dt);
-    mission.update(dt);
+    if (this.departure) this._updateDeparture(dt, battle.player);
+    else mission.update(dt);
     if (this.state !== 'playing') return;
     this.atc?.update(dt);
     // destroyed: cut to the crash camera over the wreckage
@@ -866,7 +931,9 @@ export class Game {
     this.damageFlash = Math.max(0, this.damageFlash - dt * 1.2);
     const black = THREE.MathUtils.smoothstep(this.gStress, 0.35, 1.4) * 0.9;
     const cloud = this.world.clouds.densityAt(this.camera.position) * (cockpit ? 0.9 : 0.75);
-    this.dom.fxBlack.style.opacity = black.toFixed(3);
+    const d = this.departure;
+    const transitFade = d && d.transit >= 0 ? Math.min(1, d.transit / 0.8, Math.max(0, (2.4 - d.transit) / 0.9)) : 0;
+    this.dom.fxBlack.style.opacity = Math.max(black, transitFade).toFixed(3);
     this.dom.fxRed.style.opacity = this.damageFlash.toFixed(3);
     this.dom.fxWhite.style.opacity = cloud.toFixed(3);
 

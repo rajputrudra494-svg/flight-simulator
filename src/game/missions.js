@@ -307,7 +307,7 @@ export const MISSIONS = [
     difficulty: 3,
     type: 'City defence',
     briefing:
-      'A strike package is coming over the northern mountains to hit downtown Metro Bay. Four heavy bombers with a fighter escort. The skies are full of airliners, so check your targets: shoot only what the radar marks hostile. If a single bomber reaches the city centre, the mission fails.',
+      'A strike package is coming over the northern mountains to hit downtown Aurora Bay. Four heavy bombers with a fighter escort. The skies are full of airliners, so check your targets: shoot only what the radar marks hostile. If a single bomber reaches the city centre, the mission fails.',
     tips: ['Bombers are marked BOMBER: they are the priority', 'White circles are civil airliners: never fire at them', 'Press Y to lock the bandit you are looking at'],
     stars: [2000, 2900],
     par: 330,
@@ -346,7 +346,7 @@ export const MISSIONS = [
     difficulty: 3,
     type: 'Escort',
     briefing:
-      'HEAVY 1, a Boeing 777 carrying the evacuated embassy staff, is inbound over the bay to Metro Bay International. Enemy interceptors will try to shoot it down before it lands. Stay with the airliner, kill every interceptor and see it safely onto final approach. If HEAVY 1 goes down, the mission fails.',
+      'HEAVY 1, a Boeing 777 carrying the evacuated embassy staff, is inbound over the bay to Aurora Bay International. Enemy interceptors will try to shoot it down before it lands. Stay with the airliner, kill every interceptor and see it safely onto final approach. If HEAVY 1 goes down, the mission fails.',
     tips: ['The interceptors go for the airliner, not you: cut them off', 'Radar missiles reach targets beyond 4 km', 'Keep HEAVY 1 inside your radar circle'],
     stars: [2200, 3200],
     par: 300,
@@ -450,7 +450,7 @@ export const MISSIONS = [
     type: 'Airline',
     aircraft: 'civil',
     briefing:
-      'Trade the fighter for an airliner. You are on a long final into Metro Bay International at dusk with the city lights coming on. Gear down (it also lowers the flaps), keep about 140 knots, follow the glide-slope gates and put her down gently on the main wheels, then brake to a full stop.',
+      'Trade the fighter for an airliner. You are on a long final into Aurora Bay International at dusk with the city lights coming on. Gear down (it also lowers the flaps), keep about 140 knots, follow the glide-slope gates and put her down gently on the main wheels, then brake to a full stop.',
     tips: ['Gear down early: flaps come with it', 'Airliners respond slowly: small, early corrections', 'A 3-degree slope is about 50 m of height per kilometre'],
     stars: [1300, 1900],
     par: 260,
@@ -513,7 +513,7 @@ export const MISSIONS = [
     difficulty: 5,
     type: 'City defence - HARD',
     briefing:
-      'The big one. Three waves of stealth fighters and bombers will hit Metro Bay tonight. If any bomber reaches downtown we lose the city. Civil flights are still airborne and the rules of engagement are strict: shoot down an airliner and you will be relieved of command.',
+      'The big one. Three waves of stealth fighters and bombers will hit Aurora Bay tonight. If any bomber reaches downtown we lose the city. Civil flights are still airborne and the rules of engagement are strict: shoot down an airliner and you will be relieved of command.',
     tips: ['Bombers first, then the fighters', 'Hostiles are red, airliners are white circles: check before you fire', 'Rearm by landing at the airport if you run dry'],
     stars: [3500, 5000],
     par: 600,

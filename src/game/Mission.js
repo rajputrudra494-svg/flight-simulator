@@ -248,7 +248,8 @@ export class Mission {
     }
     if (o.rings) ctx.rings(this._freeRings(), { radius: 55 });
     const traffic = o.traffic === 'heavy' ? 10 : o.traffic === 'light' ? 4 : 0;
-    if (traffic) ctx.traffic(traffic, { center: new THREE.Vector3(map.def.city ? map.def.city.x : ab.x, 0, map.def.city ? map.def.city.z : ab.z), radius: 16000 });
+    const metro = map.def.city && !map.def.city.town ? map.def.city : null;
+    if (traffic) ctx.traffic(traffic, { center: new THREE.Vector3(metro ? metro.x : ab.x, 0, metro ? metro.z : ab.z), radius: 16000 });
     if (n || o.ground) ctx.objectiveDestroy('Destroy all hostiles', (e) => e.isTarget);
   }
 

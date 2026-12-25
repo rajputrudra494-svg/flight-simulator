@@ -128,7 +128,7 @@ const FACILITIES = {
   alps: { name: 'Alpine', full: 'Alpine', tower: '119.100', ground: '121.750', approach: '127.350', departure: '126.200', awacs: '255.600' },
   arctic: { name: 'Fjord', full: 'Fjord', tower: '118.950', ground: '121.900', approach: '123.800', departure: '124.700', awacs: '282.800' },
   highlands: { name: 'Highland', full: 'Highland', tower: '118.500', ground: '121.700', approach: '120.250', departure: '125.900', awacs: '269.100' },
-  metro: { name: 'Metro Bay', full: 'Metro Bay International', tower: '119.250', ground: '121.925', approach: '124.550', departure: '127.150', awacs: '258.400', civil: true },
+  metro: { name: 'Aurora Bay', full: 'Aurora Bay International', tower: '119.250', ground: '121.925', approach: '124.550', departure: '127.150', awacs: '258.400', civil: true },
   desert: { name: 'Desert City', full: 'Desert City International', tower: '118.200', ground: '121.850', approach: '124.850', departure: '127.600', awacs: '276.400', civil: true },
   harbour: { name: 'Harbour', full: 'Harbour City International', tower: '118.400', ground: '121.600', approach: '119.100', departure: '123.800', delivery: '129.900', awacs: '251.600', civil: true },
   rivergate: { name: 'Rivergate', full: 'Rivergate International', tower: '119.700', ground: '121.775', approach: '125.350', departure: '128.050', delivery: '121.950', awacs: '262.100', civil: true },
@@ -679,7 +679,7 @@ export class ATC {
       this._storyInfo = {
         civil,
         stand: civil ? `${1 + Math.floor(r() * 4)}${'ABCD'[Math.floor(r() * 4)]}` : String(2 + Math.floor(r() * 6)),
-        dest: others.length ? pick(r, others) : 'Metro Bay International',
+        dest: others.length ? pick(r, others) : 'Aurora Bay International',
         sid: `${pick(r, fixes)} ${1 + Math.floor(r() * 4)}${'ABCDEFG'[Math.floor(r() * 7)]}`,
         squawk: String(1200 + Math.floor(r() * 5000)).replace(/[89]/g, '6'),
         alt: Math.round((this._fieldFt() + (civil ? 6000 : this._combat() ? 6000 : 4000)) / 1000) * 1000,
@@ -785,6 +785,15 @@ export class ATC {
       default:
         break;
     }
+  }
+
+  // after the departure transit: a fresh sortie in the operations area with
+  // the usual check-in (AWACS picture, approach or the course)
+  missionStart() {
+    if (this.disposed) return;
+    this._newSortie(this.battle.player);
+    if (this.s) { this.s.cleared = true; this.s.lineUp = true; this.s.departedHere = true; this.s.handoff = true; }
+    this._after(1.2, () => this._opening());
   }
 
   // the story already ran the clearances: carry on from the line-up
